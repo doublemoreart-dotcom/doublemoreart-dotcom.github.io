@@ -49,6 +49,13 @@ test('homepage content is hidden for the fade-up only by script and with motion 
   assert.ok(html.indexOf('.reveal:not(.is-visible)') < html.indexOf('@keyframes fade-up'));
 });
 
+test('site pages share the current preview image', () => {
+  for (const [name, content] of Object.entries(pages)) {
+    assert.equal(content.match(/content="https:\/\/dinopeng\.com\/assets\/og-dino-peng\.png"/g)?.length, 2, name);
+  }
+  assert.ok(existsSync(new URL('assets/og-dino-peng.png', root)));
+});
+
 test('homepage structured data is valid JSON', () => {
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   assert.equal(data.mainEntity.name, 'Dino Peng');
