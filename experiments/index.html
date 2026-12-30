@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="我用 AI 走進不熟悉的領域，把公開資料與研究做成可以操作的網站。這裡收錄過程中的實驗。"
+    />
+    <meta name="theme-color" content="#07100f" />
+    <meta property="og:title" content="實驗作品｜Dino Peng" />
+    <meta
+      property="og:description"
+      content="我用 AI 走進不熟悉的領域，把公開資料與研究做成可以操作的網站。這裡收錄過程中的實驗。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dinopeng.com/experiments/" />
+    <meta property="og:image" content="https://dinopeng.com/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Learning My New Life — Dino Peng" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="實驗作品｜Dino Peng" />
+    <meta
+      name="twitter:description"
+      content="我用 AI 走進不熟悉的領域，把公開資料與研究做成可以操作的網站。這裡收錄過程中的實驗。"
+    />
+    <meta name="twitter:image" content="https://dinopeng.com/assets/og.png" />
+    <link rel="canonical" href="https://dinopeng.com/experiments/" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png" />
+    <title>實驗作品｜Dino Peng</title>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07100f;
+        --surface: #0c1514;
+        --surface-2: #101b19;
+        --ink: #f1f4f0;
+        --paper: #dce2dc;
+        --muted: #9da8a3;
+        --quiet: #78857f;
+        --line: #2b3936;
+        --lime: #b8ff3d;
+        --cyan: #69d8f2;
+        --max-width: 1560px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.5rem;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+        text-rendering: optimizeLegibility;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background-image: linear-gradient(rgba(91, 132, 125, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(91, 132, 125, 0.08) 1px, transparent 1px);
+        background-size: 64px 64px;
+        content: "";
+        pointer-events: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      .exhibit-menu-button:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 5px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.75rem 1rem;
+        transform: translateY(-180%);
+        border: 1px solid var(--lime);
+        background: var(--bg);
+        color: var(--lime);
+        font-weight: 750;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .scroll-progress {
+        position: fixed;
+        z-index: 31;
+        top: 71px;
+        right: 0;
+        left: 0;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        background: linear-gradient(90deg, var(--lime), var(--cyan));
+        box-shadow: 0 0 14px rgba(184, 255, 61, 0.35);
+        pointer-events: none;
+      }
+
+      .mono,
+      .site-header,
+      .hero-index,
+      .wall-label,
+      .exhibit-number,
+      .exhibit-status,
+      .tags,
+      .work-links,
+      .profile-index,
+      .site-footer {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 30;
+        top: 0;
+        display: grid;
+        min-height: 72px;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 1.5rem;
+        padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
+        border-bottom: 1px solid var(--line);
+        background: rgba(7, 16, 15, 0.92);
+        backdrop-filter: blur(16px);
+        color: var(--quiet);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        display: inline-flex;
+        width: fit-content;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--ink);
+      }
+
+      .brand::before {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 16px rgba(184, 255, 61, 0.35);
+        content: "";
+      }
+
+      .room-indicator {
+        margin: 0;
+        text-align: center;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        justify-self: end;
+        gap: clamp(1rem, 2.5vw, 2.2rem);
+      }
+
+      .site-nav a,
+      .exhibit-menu-button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        padding-block: 0.45rem;
+        transition: color 150ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a[aria-current="page"],
+      .exhibit-menu-button:hover {
+        color: var(--lime);
+      }
+
+      .exhibit-menu-wrap {
+        display: flex;
+        align-items: center;
+      }
+
+      .exhibit-menu-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        cursor: pointer;
+      }
+
+      .exhibit-menu-button::after {
+        color: var(--lime);
+        content: "+";
+        font-size: 0.9rem;
+        line-height: 1;
+        transition: transform 180ms ease;
+      }
+
+      .exhibit-menu-button[aria-expanded="true"] {
+        color: var(--lime);
+      }
+
+      .exhibit-menu-button[aria-expanded="true"]::after {
+        transform: rotate(45deg);
+      }
+
+      .exhibit-menu-panel {
+        position: fixed;
+        z-index: 40;
+        top: 72px;
+        right: clamp(1.25rem, 3.5vw, 3.75rem);
+        width: min(420px, calc(100vw - 2.5rem));
+        padding: 0.8rem;
+        border: 1px solid var(--line);
+        background: rgba(9, 18, 16, 0.98);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+        letter-spacing: 0;
+        text-transform: none;
+        backdrop-filter: blur(18px);
+      }
+
+      .exhibit-menu-panel[hidden] {
+        display: none;
+      }
+
+      .exhibit-menu-heading {
+        margin: 0;
+        padding: 0.7rem 0.8rem 1rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--quiet);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .exhibit-menu-list {
+        display: grid;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .exhibit-menu-list a {
+        display: grid;
+        grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+        gap: 0.85rem;
+        align-items: center;
+        padding: 0.9rem 0.8rem;
+        border-bottom: 1px solid var(--line);
+        color: #c7cfcb;
+        font-family: Inter, ui-sans-serif, sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        transition: background 150ms ease, color 150ms ease;
+      }
+
+      .exhibit-menu-list li:last-child a {
+        border-bottom: 0;
+      }
+
+      .exhibit-menu-list a:hover,
+      .exhibit-menu-list a:focus-visible {
+        background: color-mix(in srgb, var(--lime) 9%, transparent);
+        color: var(--ink);
+      }
+
+      .menu-number,
+      .menu-arrow {
+        color: var(--lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.66rem;
+      }
+
+      .hero,
+      .gallery,
+      .designer-profile,
+      .site-footer {
+        width: min(100%, var(--max-width));
+        margin-inline: auto;
+      }
+
+      .hero {
+        min-height: calc(100svh - 72px);
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .hero-stage {
+        position: relative;
+        display: flex;
+        min-height: calc(100svh - 72px);
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(3.5rem, 8vh, 7rem);
+        isolation: isolate;
+        overflow: hidden;
+        padding: clamp(2rem, 5vw, 4.5rem);
+      }
+
+      .hero-grid,
+      .hero-geometry {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        background-image:
+          linear-gradient(rgba(105, 216, 242, 0.085) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(105, 216, 242, 0.085) 1px, transparent 1px),
+          linear-gradient(90deg, transparent calc(33.333% - 0.5px), rgba(184, 255, 61, 0.13) 33.333%, transparent calc(33.333% + 0.5px)),
+          linear-gradient(90deg, transparent calc(66.666% - 0.5px), rgba(184, 255, 61, 0.13) 66.666%, transparent calc(66.666% + 0.5px));
+        background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+        opacity: 0.72;
+      }
+
+      .hero-geometry {
+        overflow: hidden;
+      }
+
+      .hero-shape {
+        --shape-color: var(--cyan);
+        position: absolute;
+        top: var(--shape-y);
+        left: var(--shape-x);
+        width: var(--shape-size);
+        height: var(--shape-size);
+        transform: rotate(var(--shape-rotation));
+        border: 1px solid var(--shape-color);
+        color: var(--shape-color);
+        opacity: var(--shape-opacity);
+        will-change: transform, opacity;
+      }
+
+      .hero-shape--circle {
+        border-radius: 50%;
+      }
+
+      .hero-shape--diamond {
+        transform: rotate(calc(var(--shape-rotation) + 45deg));
+      }
+
+      .hero-shape--line {
+        height: 1px;
+        border: 0;
+        background: var(--shape-color);
+      }
+
+      .hero-shape--block {
+        border: 0;
+        background: var(--shape-color);
+        opacity: calc(var(--shape-opacity) * 0.38);
+      }
+
+      .hero-shape--cross {
+        border: 0;
+      }
+
+      .hero-shape--cross::before,
+      .hero-shape--cross::after {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .hero-shape--cross::after {
+        transform: rotate(90deg);
+      }
+
+      .hero-index {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: var(--lime);
+        font-size: 0.73rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        position: relative;
+        z-index: 1;
+        max-width: 12ch;
+        margin: 0;
+        font-size: clamp(4.5rem, 10.5vw, 10.75rem);
+        font-weight: 760;
+        letter-spacing: -0.05em;
+        line-height: 1.02;
+      }
+
+      .hero-title span {
+        display: block;
+      }
+
+      .hero-footer {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 720px) minmax(280px, 360px);
+        gap: clamp(2.5rem, 7vw, 8rem);
+        align-items: end;
+        justify-content: space-between;
+      }
+
+      .hero-subtitle {
+        max-width: 720px;
+        margin: 0;
+        color: var(--paper);
+        font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+        letter-spacing: -0.02em;
+        line-height: 1.75;
+      }
+
+      .enter-button {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.35rem;
+        border: 1px solid var(--lime);
+        color: var(--lime);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .enter-button:hover {
+        background: var(--lime);
+        color: var(--bg);
+      }
+
+      .gallery {
+        border-right: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .gallery-heading {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: end;
+        min-height: 200px;
+        padding: clamp(2rem, 5vw, 4.5rem);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wall-label {
+        margin: 0 0 1rem;
+        color: var(--lime);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .gallery-heading h2 {
+        margin: 0;
+        font-size: clamp(2.3rem, 5vw, 5.2rem);
+        font-weight: 720;
+        letter-spacing: -0.065em;
+        line-height: 0.95;
+      }
+
+      .gallery-count {
+        margin: 0;
+        color: var(--quiet);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .exhibit-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        border-bottom: 1px solid var(--line);
+        background: var(--line);
+      }
+
+      .exhibit {
+        --accent: var(--lime);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        transition: background 160ms ease;
+      }
+
+      .exhibit:hover {
+        background: var(--surface-2);
+      }
+
+      .exhibit-art {
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .exhibit-preview {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .exhibit:hover .exhibit-preview {
+        transform: scale(1.025);
+      }
+
+      .exhibit-label {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: clamp(1.5rem, 2.6vw, 2.5rem);
+      }
+
+      .label-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .exhibit-number,
+      .exhibit-status {
+        color: var(--accent);
+        font-size: 0.8rem;
+      }
+
+      .exhibit-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .exhibit-status::before {
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+      }
+
+      .exhibit-label h3 {
+        margin: 1.1rem 0 0.8rem;
+        font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+        font-weight: 720;
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .exhibit-label p {
+        max-width: 36em;
+        margin: 0 0 1.4rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .exhibit .work-links {
+        margin-top: auto;
+        padding-top: 1.25rem;
+      }
+
+      .exhibit .work-links a {
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* 整張卡片都可以點，鍵盤焦點也框住整張卡片。 */
+      .exhibit .work-links a::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        content: "";
+      }
+
+      .exhibit .work-links a:focus-visible {
+        outline: none;
+      }
+
+      .exhibit .work-links a:focus-visible::after {
+        outline: 2px solid var(--lime);
+        outline-offset: -4px;
+      }
+
+      .exhibit:hover .work-links a {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .tags,
+      .work-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tags {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .tags li::before {
+        color: var(--accent);
+        content: "#";
+      }
+
+      .work-links {
+        margin-top: 1.6rem;
+      }
+
+      .work-links a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.45rem;
+        border-bottom: 1px solid #53615d;
+        padding-bottom: 0.25rem;
+        color: #d3dad6;
+        font-size: 0.7rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .work-links a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .designer-profile {
+        --accent: var(--lime);
+        display: grid;
+        grid-template-columns: minmax(180px, 0.4fr) minmax(0, 1.6fr);
+        gap: clamp(2rem, 6vw, 7rem);
+        padding: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem);
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .profile-index {
+        margin: 0;
+        color: var(--lime);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .profile-copy .profile-lead {
+        max-width: 860px;
+        margin: 0;
+        color: var(--paper);
+        font-size: clamp(1.25rem, 2.1vw, 1.8rem);
+        letter-spacing: -0.025em;
+        line-height: 1.65;
+      }
+
+      .site-footer {
+        display: grid;
+        min-height: 190px;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
+        border-right: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+        color: var(--quiet);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .footer-identity {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .footer-identity strong {
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .copyright {
+        justify-self: end;
+        margin: 0;
+      }
+
+      @media (max-width: 1024px) {
+        .hero-footer {
+          grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+          gap: 3rem;
+        }
+
+      }
+
+      @media (max-width: 760px) {
+        body::before {
+          background-size: 40px 40px;
+        }
+
+        .site-header {
+          min-height: 64px;
+          grid-template-columns: 1fr auto;
+        }
+
+        .exhibit-menu-panel {
+          top: 64px;
+          right: 1rem;
+          left: 1rem;
+          width: auto;
+          max-height: calc(100svh - 80px);
+          overflow-y: auto;
+        }
+
+        .scroll-progress {
+          top: 63px;
+        }
+
+        .room-indicator {
+          display: none;
+        }
+
+        .exhibit-list,
+        .designer-profile {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-stage {
+          min-height: calc(100svh - 64px);
+          gap: 3.75rem;
+          padding-block: 3.5rem;
+        }
+
+        .hero-grid {
+          background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+        }
+
+        .hero-title {
+          font-size: clamp(4rem, 21vw, 7rem);
+        }
+
+        .hero-footer {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .enter-button {
+          width: 100%;
+        }
+
+        .gallery-heading {
+          grid-template-columns: 1fr;
+          align-items: start;
+          min-height: 0;
+          padding-block: 4rem;
+        }
+
+        .designer-profile {
+          min-height: auto;
+          gap: 1.5rem;
+          padding-block: 3rem;
+        }
+
+        .site-footer {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          align-content: center;
+        }
+
+        .copyright {
+          justify-self: start;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .brand::before {
+          display: none;
+        }
+
+        .site-header,
+        .site-nav {
+          gap: 0.75rem;
+        }
+
+        .gallery-heading,
+        .designer-profile {
+          padding-inline: 1.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RLCNPY896C"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RLCNPY896C");
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Dino Peng 首頁">
+        <span>Dino Peng</span>
+      </a>
+      <p class="room-indicator" aria-live="polite">Entrance / 00</p>
+      <nav class="site-nav" aria-label="主要導覽">
+        <div class="exhibit-menu-wrap">
+          <button
+            class="exhibit-menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="exhibit-menu"
+          >
+            展件
+          </button>
+          <div class="exhibit-menu-panel" id="exhibit-menu" hidden>
+            <p class="exhibit-menu-heading">Exhibition Index / 01—<span data-project-count>06</span></p>
+            <ol class="exhibit-menu-list" id="exhibit-menu-list"></ol>
+          </div>
+        </div>
+        <a href="/">首頁</a>
+        <a href="/experiments/" aria-current="page">實驗作品</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="entrance" aria-labelledby="exhibition-title">
+        <div class="hero-stage">
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="hero-geometry" aria-hidden="true"></div>
+          <p class="hero-index">Experiments — Design Research × AI</p>
+          <h1 class="hero-title" id="exhibition-title">
+            <span>實驗</span>
+            <span>作品</span>
+          </h1>
+          <div class="hero-footer">
+            <p class="hero-subtitle">
+              我用 AI 走進不熟悉的領域，把公開資料與研究做成可以操作的網站。這裡收錄過程中的實驗。
+            </p>
+            <a class="enter-button hero-enter-button" href="#gallery">
+              開始瀏覽 <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery" data-room="Works" aria-labelledby="gallery-title">
+        <header class="gallery-heading">
+          <div>
+            <p class="wall-label">Learning Log / Current Selection</p>
+            <h2 id="gallery-title">作品展間</h2>
+          </div>
+          <p class="gallery-count"><span data-project-count>06</span> 件作品</p>
+        </header>
+        <div class="exhibit-list" id="exhibit-list"></div>
+      </section>
+
+      <section class="designer-profile" id="about" data-room="About" aria-label="關於作者">
+        <p class="profile-index">About</p>
+        <div class="profile-copy">
+          <p class="profile-lead">Dino Peng，資深設計研究生 × AI 學習者。</p>
+          <div class="work-links"><a href="/#designer-profile">閱讀設計師簡介 <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-identity">
+        <strong data-name>Dino Peng</strong>
+        <span>Design Research × AI Learning / Taipei</span>
+      </div>
+      <p class="copyright">© <span id="year"></span> / End of Experiments</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script>
+      // 所有個人與作品資料集中在這裡；更新內容時不必修改版面。
+      const siteConfig = {
+        name: "Dino Peng",
+        projects: [
+          {
+            title: "臺北市行道樹小幫手",
+            description: "從臺北市行道樹公開資料出發，整理市民能查到什麼，以及城市樹木生命履歷仍缺少哪些資訊。",
+            tags: ["公開資料", "城市治理", "資訊設計"],
+            status: "持續更新",
+            accent: "#b8ff3d",
+            previewImage: "../assets/projects/tptrees.png",
+            demoUrl: "https://dinopeng.com/tptrees/",
+          },
+          {
+            title: "AI 對產業的數據觀察",
+            description: "用互動圖表與產業分群，觀察 AI 採用、公司估值、生產力與人才職能的結構性變化。",
+            tags: ["產業研究", "資料視覺化", "AI 趨勢"],
+            status: "持續更新",
+            accent: "#69d8f2",
+            previewImage: "../assets/projects/aidata.png",
+            demoUrl: "https://dinopeng.com/aidata/",
+          },
+          {
+            title: "運動X科技預算小幫手",
+            description: "查詢 2022–2026 臺灣運動科技預算，辨識政策來源、執行程度、地方場域與資源流向。",
+            tags: ["運動科技", "生態系", "資源分析"],
+            status: "持續更新",
+            accent: "#f1c950",
+            previewImage: "../assets/projects/sporttech.png",
+            demoUrl: "https://dinopeng.com/sporttech/",
+          },
+          {
+            title: "為什麼小黨可以攪動社群言論？",
+            description: "分析小黨如何透過核心支持者、跨平台擴散與演算法機制放大社群聲量，並提供成本試算與辨識清單。",
+            tags: ["政治傳播", "社群分析", "互動試算"],
+            status: "持續更新",
+            accent: "#a78bfa",
+            previewImage: "../assets/projects/small-parties.png",
+            demoUrl: "https://dinopeng.com/small-parties/",
+          },
+          {
+            title: "台灣食安管理流程與權責分工",
+            description: "以互動流程整理臺灣食品安全治理的權責分工與處理程序，協助理解事件發生後各角色如何回應。",
+            tags: ["食品安全", "治理流程", "互動指南"],
+            status: "持續更新",
+            accent: "#34d8d2",
+            previewImage: "../assets/projects/taiwan-food-safety.png",
+            demoUrl: "https://dinopeng.com/taiwan-food-safety/",
+          },
+          {
+            title: "中共如何使用維穩費？",
+            description: "從中共治理邏輯出發，拆解維穩支出的估算口徑、財政流向、治理鏈與外部觀察。",
+            tags: ["治理研究", "財政分析", "資料敘事"],
+            status: "研究中",
+            accent: "#d8c8a5",
+            previewImage: "../assets/projects/ccp-stability-spending.png",
+            demoUrl: "https://dinopeng.com/ccp-stability-spending/",
+          },
+        ],
+      };
+
+      const escapeHtml = (value) =>
+        String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      document.querySelectorAll("[data-name]").forEach((element) => {
+        element.textContent = siteConfig.name;
+      });
+      document.querySelectorAll("[data-project-count]").forEach((element) => {
+        element.textContent = String(siteConfig.projects.length).padStart(2, "0");
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      document.getElementById("exhibit-list").innerHTML = siteConfig.projects
+        .map((project, index) => {
+          const exhibitNumber = String(index + 1).padStart(2, "0");
+          return `
+            <article class="exhibit" id="exhibit-${exhibitNumber}" style="--accent: ${escapeHtml(project.accent)}" aria-labelledby="exhibit-title-${exhibitNumber}">
+              <div class="exhibit-art">
+                <img class="exhibit-preview" src="${escapeHtml(project.previewImage)}" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="exhibit-label">
+                <div class="label-topline">
+                  <span class="exhibit-number">${exhibitNumber}</span>
+                  <span class="exhibit-status">${escapeHtml(project.status)}</span>
+                </div>
+                <h3 id="exhibit-title-${exhibitNumber}">${escapeHtml(project.title)}</h3>
+                <p>${escapeHtml(project.description)}</p>
+                <ul class="tags" aria-label="${escapeHtml(project.title)} 標籤">
+                  ${project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}
+                </ul>
+                <div class="work-links">
+                  <a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="前往作品：${escapeHtml(project.title)}（在新分頁開啟）">前往作品 <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      const heroGeometry = document.querySelector(".hero-geometry");
+      const geometryTypes = ["circle", "square", "diamond", "line", "cross", "block"];
+      const geometryColors = ["var(--lime)", "var(--cyan)", "#748781"];
+      const geometryCount = window.matchMedia("(max-width: 760px)").matches ? 8 : 15;
+      const geometryFragment = document.createDocumentFragment();
+
+      for (let index = 0; index < geometryCount; index += 1) {
+        const shape = document.createElement("span");
+        const shapeType = geometryTypes[index % geometryTypes.length];
+        const size = Math.round(64 + Math.random() * (shapeType === "line" ? 360 : 250));
+
+        shape.className = `hero-shape hero-shape--${shapeType}`;
+        shape.style.setProperty("--shape-x", `${Math.round(4 + Math.random() * 92)}%`);
+        shape.style.setProperty("--shape-y", `${Math.round(4 + Math.random() * 92)}%`);
+        shape.style.setProperty("--shape-size", `${size}px`);
+        shape.style.setProperty("--shape-rotation", `${Math.round(-70 + Math.random() * 140)}deg`);
+        shape.style.setProperty(
+          "--shape-color",
+          geometryColors[Math.floor(Math.random() * geometryColors.length)],
+        );
+        shape.style.setProperty("--shape-opacity", (0.1 + Math.random() * 0.14).toFixed(2));
+        geometryFragment.appendChild(shape);
+      }
+
+      heroGeometry.appendChild(geometryFragment);
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const exhibitMenuWrap = document.querySelector(".exhibit-menu-wrap");
+      const exhibitMenuButton = document.querySelector(".exhibit-menu-button");
+      const exhibitMenuPanel = document.getElementById("exhibit-menu");
+      const exhibitMenuList = document.getElementById("exhibit-menu-list");
+      const exhibitMenuItems = [
+        ...siteConfig.projects.map((project, index) => ({
+          number: String(index + 1).padStart(2, "0"),
+          title: project.title,
+          href: `#exhibit-${String(index + 1).padStart(2, "0")}`,
+        })),
+      ];
+
+      exhibitMenuList.innerHTML = exhibitMenuItems
+        .map(
+          (item) => `
+            <li>
+              <a href="${escapeHtml(item.href)}">
+                <span class="menu-number">${escapeHtml(item.number)}</span>
+                <span>${escapeHtml(item.title)}</span>
+                <span class="menu-arrow" aria-hidden="true">↘</span>
+              </a>
+            </li>`,
+        )
+        .join("");
+
+      let exhibitMenuCloseTimer;
+
+      const openExhibitMenu = () => {
+        window.clearTimeout(exhibitMenuCloseTimer);
+        if (exhibitMenuButton.getAttribute("aria-expanded") === "true") return;
+        exhibitMenuButton.setAttribute("aria-expanded", "true");
+        exhibitMenuPanel.hidden = false;
+
+        if (window.gsap && !prefersReducedMotion.matches) {
+          window.gsap.killTweensOf(exhibitMenuPanel);
+          window.gsap.fromTo(
+            exhibitMenuPanel,
+            { y: -10, opacity: 0, clipPath: "inset(0 0 100% 0)" },
+            {
+              y: 0,
+              opacity: 1,
+              clipPath: "inset(0 0 0% 0)",
+              duration: 0.32,
+              ease: "power3.out",
+            },
+          );
+          window.gsap.fromTo(
+            exhibitMenuList.querySelectorAll("a"),
+            { x: 12, opacity: 0 },
+            { x: 0, opacity: 1, stagger: 0.035, duration: 0.24, ease: "power2.out" },
+          );
+        }
+      };
+
+      const closeExhibitMenu = (animate = true) => {
+        window.clearTimeout(exhibitMenuCloseTimer);
+        if (exhibitMenuButton.getAttribute("aria-expanded") === "false") return;
+        exhibitMenuButton.setAttribute("aria-expanded", "false");
+
+        if (animate && window.gsap && !prefersReducedMotion.matches) {
+          window.gsap.killTweensOf(exhibitMenuPanel);
+          window.gsap.to(exhibitMenuPanel, {
+            y: -8,
+            opacity: 0,
+            duration: 0.18,
+            ease: "power2.in",
+            onComplete: () => {
+              exhibitMenuPanel.hidden = true;
+              window.gsap.set(exhibitMenuPanel, { clearProps: "all" });
+            },
+          });
+          return;
+        }
+
+        exhibitMenuPanel.hidden = true;
+      };
+
+      exhibitMenuButton.addEventListener("click", (event) => {
+        // 滑鼠以 hover 開啟選單；忽略緊接著發生的 click，避免開啟後立即關閉。
+        if (event.pointerType === "mouse") {
+          openExhibitMenu();
+          return;
+        }
+
+        if (exhibitMenuButton.getAttribute("aria-expanded") === "true") {
+          closeExhibitMenu();
+        } else {
+          openExhibitMenu();
+        }
+      });
+
+      exhibitMenuWrap.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") openExhibitMenu();
+      });
+
+      exhibitMenuWrap.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse") return;
+        exhibitMenuCloseTimer = window.setTimeout(() => closeExhibitMenu(), 140);
+      });
+
+      exhibitMenuWrap.addEventListener("focusout", (event) => {
+        if (!exhibitMenuWrap.contains(event.relatedTarget)) closeExhibitMenu();
+      });
+
+      exhibitMenuList.addEventListener("click", () => closeExhibitMenu(false));
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!exhibitMenuWrap.contains(event.target)) closeExhibitMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || exhibitMenuPanel.hidden) return;
+        closeExhibitMenu(false);
+        exhibitMenuButton.focus();
+      });
+
+      const roomIndicator = document.querySelector(".room-indicator");
+      const rooms = [document.getElementById("entrance"), ...document.querySelectorAll("[data-room]")];
+
+      const updateRoomIndicator = (nextLabel) => {
+        if (nextLabel === roomIndicator.textContent) return;
+        if (!window.gsap || prefersReducedMotion.matches) {
+          roomIndicator.textContent = nextLabel;
+          return;
+        }
+        window.gsap.killTweensOf(roomIndicator);
+        window.gsap.to(roomIndicator, {
+          y: -6,
+          opacity: 0,
+          duration: 0.14,
+          ease: "power2.in",
+          onComplete: () => {
+            roomIndicator.textContent = nextLabel;
+            window.gsap.fromTo(
+              roomIndicator,
+              { y: 6, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+            );
+          },
+        });
+      };
+
+      if ("IntersectionObserver" in window) {
+        const roomObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            updateRoomIndicator(visible.target.dataset.room || "Entrance / 00");
+          },
+          { threshold: [0.25, 0.55, 0.8] },
+        );
+        rooms.forEach((room) => roomObserver.observe(room));
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        const motion = window.gsap.matchMedia();
+        motion.add(
+          {
+            isDesktop: "(min-width: 761px)",
+            isMobile: "(max-width: 760px)",
+            reduceMotion: "(prefers-reduced-motion: reduce)",
+          },
+          (context) => {
+            const { isDesktop, reduceMotion } = context.conditions;
+            if (reduceMotion) {
+              window.gsap.set(".scroll-progress", { scaleX: 1 });
+              return;
+            }
+
+            window.gsap.to(".scroll-progress", {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                start: 0,
+                end: "max",
+                scrub: 0.18,
+              },
+            });
+
+            const entrance = window.gsap.timeline({
+              defaults: { ease: "power3.out" },
+            });
+            entrance
+              .from(".hero-grid", {
+                clipPath: "inset(0 100% 0 0)",
+                backgroundPosition: "-64px -64px",
+                opacity: 0,
+                duration: 1.05,
+                ease: "power3.inOut",
+              })
+              .from(
+                ".hero-shape",
+                {
+                  scale: 0.25,
+                  opacity: 0,
+                  stagger: { each: 0.045, from: "random" },
+                  duration: 0.72,
+                },
+                "-=0.7",
+              )
+              .from(".hero-index", { y: 18, opacity: 0, duration: 0.55 }, "-=0.62")
+              .from(
+                ".hero-title span",
+                {
+                  yPercent: 42,
+                  clipPath: "inset(100% 0 0 0)",
+                  opacity: 0,
+                  stagger: 0.11,
+                  duration: 0.95,
+                },
+                "-=0.28",
+              )
+              .from(
+                ".hero-subtitle",
+                { y: 24, opacity: 0, duration: 0.68 },
+                "-=0.48",
+              )
+              .from(
+                ".hero-enter-button",
+                {
+                  x: isDesktop ? 28 : 0,
+                  y: isDesktop ? 0 : 18,
+                  opacity: 0,
+                  stagger: 0.07,
+                  duration: 0.5,
+                },
+                "-=0.6",
+              );
+
+            window.gsap.to(".hero-geometry", {
+              yPercent: isDesktop ? 8 : 4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            });
+
+            window.gsap.from(".gallery-heading > *", {
+              y: 30,
+              opacity: 0,
+              stagger: 0.12,
+              duration: 0.75,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: ".gallery-heading",
+                start: "top 82%",
+                once: true,
+              },
+            });
+
+            // 只做位移，不隱藏內容；動畫沒執行時作品仍然看得到。
+            window.gsap.utils.toArray(".exhibit-preview").forEach((preview) => {
+              window.gsap.from(preview, {
+                yPercent: 6,
+                scale: 1.08,
+                duration: 0.9,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: { trigger: preview.parentElement, start: "top 85%", once: true },
+              });
+            });
+
+            window.gsap.from(".profile-index, .profile-copy > *", {
+              y: 36,
+              opacity: 0,
+              stagger: 0.14,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: ".designer-profile",
+                start: "top 74%",
+                once: true,
+              },
+            });
+
+            window.gsap.from(".site-footer > *", {
+              y: 16,
+              opacity: 0,
+              stagger: 0.08,
+              duration: 0.55,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: ".site-footer",
+                start: "top 92%",
+                once: true,
+              },
+            });
+          },
+        );
+      }
+    </script>
+  </body>
+</html>
