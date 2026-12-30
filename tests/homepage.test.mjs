@@ -56,6 +56,19 @@ test('site pages share the current preview image', () => {
   assert.ok(existsSync(new URL('assets/og-dino-peng.png', root)));
 });
 
+test('homepage shows the email before the ways to work together', () => {
+  const contact = html.slice(html.indexOf('id="contact"'));
+  assert.ok(contact.indexOf('class="email"') < contact.indexOf('class="services"'));
+  assert.match(html.slice(0, html.indexOf('id="articles-title"')), /<a class="text-link" href="#contact">/);
+});
+
+test('site pages share the same navigation', () => {
+  for (const [name, content] of Object.entries(pages)) {
+    const nav = content.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...nav.matchAll(/>([^<>\s]+)<\/a>/g)].map(([, label]) => label), ['文章', '實驗作品', '聯絡'], name);
+  }
+});
+
 test('homepage structured data is valid JSON', () => {
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   assert.equal(data.mainEntity.name, 'Dino Peng');
