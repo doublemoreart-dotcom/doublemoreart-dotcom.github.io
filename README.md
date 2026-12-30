@@ -6,7 +6,8 @@
 
 ## 內容
 
-- `index.html`：首頁，包含實驗作品與 Blog 的入口、設計師簡介。舊的作品錨點（`/#exhibit-01` 等）會轉到實驗作品頁。
+- `index.html`：首頁，包含精選與最新文章、三件作品、簡介與聯絡方式。最新文章依 `/blog/rss.xml` 自動更新，頁面上的三篇是備用內容；精選文章要手動修改，封面放在 `assets/articles/`（960×600 的 `.webp`）。舊的作品錨點（`/#exhibit-01` 等）會轉到實驗作品頁。
+- `robots.txt`、`sitemap.xml`：給搜尋引擎的網址清單，新增作品時要一起更新。Blog 有自己的 sitemap。
 - `experiments/index.html`：實驗作品頁，包含樣式、專案清單與互動程式。
 - `assets/`：首頁與實驗作品頁共用的圖片，以及歷史頁面使用的圖示。
 - `ai_industry_penetration*.html`：AI Data 的歷史版本，只為保留舊網址，不再更新。目前版本在 `aidata` repo。

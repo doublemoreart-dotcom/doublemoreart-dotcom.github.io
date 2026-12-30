@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dinopeng.com/sitemap.xml
+Sitemap: https://dinopeng.com/blog/sitemap-index.xml
