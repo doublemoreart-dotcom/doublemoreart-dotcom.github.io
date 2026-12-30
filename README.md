@@ -19,6 +19,6 @@
 3. 用 `python3 -m http.server 8000` 在本機確認畫面。
 4. 開 PR。合併到 `main` 後會直接上線。
 
-新增專案時，在 `experiments/index.html` 的專案清單加入連結與預覽圖，並更新測試中的專案名稱。
+新增專案時，在 `experiments/index.html` 的專案清單加入連結與預覽圖，並更新測試中的專案名稱。預覽圖在 `assets/projects/`：`.png` 是 1280×720 的原圖，頁面使用壓縮後的 `.webp`。
 
 不要另建名為 `experiments` 的 repo 並開啟 Pages，否則網址會與實驗作品頁衝突。
