@@ -1,21 +1,24 @@
 # dinopeng.com 首頁
 
-這個 repo 只負責 `https://dinopeng.com/` 的首頁，以及根目錄下的歷史頁面。
+這個 repo 只負責 `https://dinopeng.com/` 的首頁、`https://dinopeng.com/experiments/` 的實驗作品頁，以及根目錄下的歷史頁面。
 
 各專案由自己的 repo 發布到 `https://dinopeng.com/<repo 名稱>/`，不要把專案內容放進這裡。
 
 ## 內容
 
-- `index.html`：首頁，包含樣式、專案清單與互動程式。
-- `assets/`：首頁圖片，以及歷史頁面使用的圖示。
+- `index.html`：首頁，包含實驗作品與 Blog 的入口、設計師簡介。舊的作品錨點（`/#exhibit-01` 等）會轉到實驗作品頁。
+- `experiments/index.html`：實驗作品頁，包含樣式、專案清單與互動程式。
+- `assets/`：首頁與實驗作品頁共用的圖片，以及歷史頁面使用的圖示。
 - `ai_industry_penetration*.html`：AI Data 的歷史版本，只為保留舊網址，不再更新。目前版本在 `aidata` repo。
-- `tests/homepage.test.mjs`：只檢查首頁與歷史頁面，不檢查其他專案。
+- `tests/homepage.test.mjs`：只檢查首頁、實驗作品頁與歷史頁面，不檢查其他專案。
 
 ## 更新首頁
 
-1. 修改 `index.html` 或 `assets/`。
+1. 修改 `index.html`、`experiments/index.html` 或 `assets/`。
 2. 執行 `npm test`。
 3. 用 `python3 -m http.server 8000` 在本機確認畫面。
 4. 開 PR。合併到 `main` 後會直接上線。
 
-新增專案時，在 `index.html` 的專案清單加入連結與預覽圖，並更新測試中的專案名稱。
+新增專案時，在 `experiments/index.html` 的專案清單加入連結與預覽圖，並更新測試中的專案名稱。
+
+不要另建名為 `experiments` 的 repo 並開啟 Pages，否則網址會與實驗作品頁衝突。
