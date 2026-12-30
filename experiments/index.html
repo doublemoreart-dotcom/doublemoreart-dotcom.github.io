@@ -117,7 +117,6 @@
       }
 
       .mono,
-      .site-header,
       .exhibit-number,
       .tags,
       .work-links,
@@ -140,13 +139,13 @@
         border-bottom: 1px solid var(--line);
         background: rgba(7, 16, 15, 0.92);
         backdrop-filter: blur(16px);
-        color: var(--quiet);
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        color: var(--paper);
+        font-size: 0.9375rem;
       }
 
       .brand {
+        font-weight: 650;
+        white-space: nowrap;
         display: inline-flex;
         width: fit-content;
         min-height: 44px;
@@ -168,14 +167,15 @@
         display: flex;
         align-items: center;
         justify-self: end;
-        gap: clamp(1rem, 2.5vw, 2.2rem);
+        gap: clamp(0rem, 1.2vw, 1rem);
+        margin-right: -0.75rem;
       }
 
       .site-nav a {
         display: inline-flex;
         min-height: 44px;
         align-items: center;
-        padding-block: 0.45rem;
+        padding: 0.45rem 0.75rem;
         transition: color 150ms ease;
       }
 
@@ -551,13 +551,26 @@
           display: none;
         }
 
-        .site-header,
-        .site-nav {
-          gap: 0.75rem;
+        .site-header {
+          gap: 0.25rem;
         }
 
         .designer-profile {
           padding-inline: 1.5rem;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .site-header {
+          font-size: 0.875rem;
+        }
+
+        .site-nav {
+          margin-right: -0.5rem;
+        }
+
+        .site-nav a {
+          padding-inline: 0.5rem;
         }
       }
 
@@ -591,9 +604,8 @@
         <span>Dino Peng</span>
       </a>
       <nav class="site-nav" aria-label="主要導覽">
-        <a href="/">首頁</a>
+        <a href="/blog/">文章</a>
         <a href="/experiments/" aria-current="page">實驗作品</a>
-        <a href="/blog/">Blog</a>
         <a href="/#contact">聯絡</a>
       </nav>
     </header>
