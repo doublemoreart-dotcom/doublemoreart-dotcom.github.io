@@ -23,13 +23,45 @@ function localAssets(content) {
 }
 
 test('homepage keeps its main sections and canonical address', () => {
-  assert.match(html, /<title>Dino Peng｜Learning My New Life<\/title>/);
+  assert.match(html, /<title>Dino Peng｜AI、設計與產業觀察<\/title>/);
   assert.match(html, /rel="canonical" href="https:\/\/dinopeng\.com\/"/);
-  for (const id of ['entrance', 'designer-profile']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const id of ['entrance', 'designer-profile', 'contact']) assert.match(html, new RegExp(`id="${id}"`));
 });
 
 test('homepage links to the experiments page and the blog', () => {
-  for (const path of ['/experiments/', '/blog/']) assert.ok(html.includes(`class="entry" href="${path}"`), `${path} entry is missing`);
+  for (const path of ['/experiments/', '/blog/']) assert.ok(html.includes(`class="text-link" href="${path}"`), `${path} entry is missing`);
+});
+
+test('homepage keeps fallback articles and refreshes them from the blog feed', () => {
+  assert.equal(html.match(/<a (?:class="card" )?href="\/blog\/[\w-]+\/"/g)?.length, 6);
+  assert.ok(html.includes('fetch("/blog/rss.xml")'));
+});
+
+test('homepage lists the four ways to work together without placeholders', () => {
+  for (const name of ['顧問', '專案', '陪練', '聊聊']) assert.match(html, new RegExp(`<dt><svg class="icon"[^>]*aria-hidden="true">.*</svg>${name}</dt>`), `${name} is missing`);
+  assert.doesNotMatch(html, /待確認/);
+});
+
+test('homepage content is hidden for the fade-up only by script and with motion allowed', () => {
+  assert.doesNotMatch(html, /class="[^"]*\breveal\b/);
+  const motion = html.indexOf('@media (prefers-reduced-motion: no-preference)');
+  assert.ok(motion > 0 && html.indexOf('.reveal:not(.is-visible)') > motion);
+  assert.ok(html.indexOf('.reveal:not(.is-visible)') < html.indexOf('@keyframes fade-up'));
+});
+
+test('homepage structured data is valid JSON', () => {
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  assert.equal(data.mainEntity.name, 'Dino Peng');
+});
+
+test('search files list the site pages and the blog', () => {
+  const sitemap = read('sitemap.xml');
+  for (const path of ['', 'experiments/', ...listedProjects.map(name => `${name}/`)]) {
+    assert.ok(sitemap.includes(`<loc>https://dinopeng.com/${path}</loc>`), `${path} is missing from the sitemap`);
+  }
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/dinopeng\.com\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/dinopeng\.com\/blog\/sitemap-index\.xml/);
 });
 
 test('homepage forwards old project anchors to the experiments page', () => {

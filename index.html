@@ -11,13 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Dino Peng｜資深設計研究生，正在透過 AI 重新學習研究、創作與人生。"
+      content="Dino Peng，20 年以上設計經歷，書寫 AI、設計與產業的變化，也把公開資料與研究做成可以操作的網站。"
     />
     <meta name="theme-color" content="#07100f" />
-    <meta property="og:title" content="Dino Peng｜Learning My New Life" />
+    <meta property="og:title" content="Dino Peng｜AI、設計與產業觀察" />
     <meta
       property="og:description"
-      content="一位資深設計研究生，透過 AI 重新成為初學者，探索下一段人生。"
+      content="Dino Peng，20 年以上設計經歷，書寫 AI、設計與產業的變化，也把公開資料與研究做成可以操作的網站。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dinopeng.com/" />
@@ -26,15 +26,31 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Learning My New Life — Dino Peng" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dino Peng｜Learning My New Life" />
+    <meta name="twitter:title" content="Dino Peng｜AI、設計與產業觀察" />
     <meta
       name="twitter:description"
-      content="一位資深設計研究生，透過 AI 重新成為初學者，探索下一段人生。"
+      content="Dino Peng，20 年以上設計經歷，書寫 AI、設計與產業的變化，也把公開資料與研究做成可以操作的網站。"
     />
     <meta name="twitter:image" content="https://dinopeng.com/assets/og.png" />
     <link rel="canonical" href="https://dinopeng.com/" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://dinopeng.com/",
+        "inLanguage": "zh-Hant",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Dino Peng",
+          "url": "https://dinopeng.com/",
+          "image": "https://dinopeng.com/assets/avatar.jpg",
+          "description": "Dino Peng，20 年以上設計經歷，書寫 AI、設計與產業的變化，也把公開資料與研究做成可以操作的網站。"
+        }
+      }
+    </script>
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
-    <title>Dino Peng｜Learning My New Life</title>
+    <title>Dino Peng｜AI、設計與產業觀察</title>
 
     <style>
       :root {
@@ -58,7 +74,6 @@
       }
 
       html {
-        scroll-behavior: smooth;
         scroll-padding-top: 5.5rem;
       }
 
@@ -143,110 +158,282 @@
       }
 
       .hero {
-        padding-block: clamp(4rem, 12vh, 8rem) clamp(3rem, 8vh, 5rem);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        padding-block: clamp(3rem, 7vw, 6rem);
       }
 
       .hero h1 {
         margin: 0;
-        font-size: clamp(3.25rem, 9vw, 8.5rem);
+        font-size: clamp(3.25rem, 9vw, 8rem);
         font-weight: 760;
         letter-spacing: -0.06em;
-        line-height: 0.92;
-      }
-
-      .hero h1 span {
-        display: block;
+        line-height: 0.95;
       }
 
       .hero p {
-        max-width: 34em;
-        margin: 2rem 0 0;
+        max-width: 30em;
+        margin: 1.5rem 0 0;
         color: var(--paper);
-        font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-        line-height: 1.75;
+        font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+        line-height: 1.7;
+        text-wrap: pretty;
       }
 
-      .entries {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr;
-        border: 1px solid var(--line);
+      .hero img {
+        display: block;
+        width: clamp(84px, 11vw, 144px);
+        height: auto;
+        border-radius: 50%;
       }
 
-      .entry {
+      .band {
+        padding-block: clamp(2.75rem, 5vw, 4.5rem);
+        border-top: 1px solid var(--line);
+      }
+
+      .band-heading {
         display: flex;
-        min-height: 260px;
-        flex-direction: column;
+        align-items: baseline;
         justify-content: space-between;
-        gap: 2.5rem;
-        padding: clamp(1.5rem, 3vw, 2.75rem);
+        gap: 1rem;
+        margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+      }
+
+      .band h2 {
+        margin: 0;
+        font-size: clamp(1.75rem, 3vw, 2.75rem);
+        font-weight: 720;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+
+      .text-link {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--lime);
+        white-space: nowrap;
+      }
+
+      .text-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+      }
+
+      .cards,
+      .latest ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.5vw, 2.25rem);
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 10px;
         background: var(--surface);
-        transition: background 160ms ease;
+        transition: background 160ms ease, border-color 160ms ease;
       }
 
-      .entry + .entry {
-        border-left: 1px solid var(--line);
-      }
-
-      .entry:hover {
+      .card:hover {
+        border-color: var(--lime);
         background: var(--surface-2);
       }
 
-      .entry:focus-visible {
-        outline-offset: -4px;
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
-      .entry h2 {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
+      .card div {
+        padding: clamp(1.15rem, 1.8vw, 1.6rem);
+      }
+
+      .card h3 {
         margin: 0;
-        font-size: clamp(1.9rem, 3.6vw, 3.25rem);
-        font-weight: 720;
-        letter-spacing: -0.04em;
-        line-height: 1.1;
+        font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+        font-weight: 680;
+        letter-spacing: -0.02em;
+        line-height: 1.45;
       }
 
-      .entry h2 span {
+      /* 長標題在標點處換行，不拆開詞語。 */
+      .card h3 span {
+        display: inline-block;
+      }
+
+      .card p {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .latest {
+        margin-top: clamp(2rem, 4vw, 3.25rem);
+      }
+
+      .latest h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+        font-weight: 650;
+      }
+
+      .latest ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .latest a {
+        display: block;
+        height: 100%;
+        padding-block: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .latest strong {
+        display: block;
+        font-weight: 550;
+        line-height: 1.6;
+      }
+
+      .latest a:hover strong {
         color: var(--lime);
-        font-weight: 400;
       }
 
-      .entry p {
-        max-width: 32em;
+      .latest time {
+        display: block;
+        margin-top: 0.4rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .works {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.5vw, 2.25rem);
+      }
+
+      .works img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+      }
+
+      .works h3 {
+        margin: 1rem 0 0.35rem;
+        font-size: 1.15rem;
+        font-weight: 650;
+        line-height: 1.4;
+      }
+
+      .works p {
         margin: 0;
         color: var(--muted);
-        line-height: 1.8;
+        line-height: 1.7;
       }
 
-      .designer-profile {
-        padding-block: clamp(4rem, 9vw, 8rem);
+      .works a:hover h3 {
+        color: var(--lime);
       }
 
-      .designer-profile h2 {
-        margin: 0;
-        font-size: clamp(2.25rem, 4.5vw, 4.25rem);
-        font-weight: 720;
-        letter-spacing: -0.05em;
-        line-height: 1.05;
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+        gap: clamp(1.5rem, 6vw, 6rem);
       }
 
-      .designer-profile p {
-        max-width: 42em;
-        margin: 2rem 0 0;
+      .split p {
+        max-width: 38em;
+        margin: 0 0 1.25rem;
         color: var(--muted);
         font-size: 1.05rem;
         line-height: 1.9;
       }
 
-      .designer-profile .profile-role {
-        margin-top: 1rem;
+      .split .lead {
+        color: var(--paper);
+        font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+        line-height: 1.7;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.75rem);
+        margin: 0;
+      }
+
+      /* 圖示：Google Material Symbols Outlined（Apache 2.0），以 SVG 內嵌。 */
+      .icon {
+        flex: none;
+        width: 1.2em;
+        height: 1.2em;
+        fill: currentColor;
+        vertical-align: -0.25em;
+      }
+
+      .services .icon {
+        display: block;
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: 0 0 0.75rem -0.2rem;
         color: var(--lime);
       }
 
-      .designer-profile .profile-lead {
+      .services dt {
+        font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+        font-weight: 700;
+      }
+
+      .services dd {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        line-height: 1.8;
+        text-wrap: balance;
+      }
+
+      .services small {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.875rem;
+      }
+
+      .contact-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.5rem;
+        margin: clamp(2.25rem, 4vw, 3.5rem) 0 0;
         color: var(--paper);
-        font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-        line-height: 1.75;
+        font-size: 1.1rem;
+        line-height: 1.7;
+      }
+
+      .email {
+        color: var(--lime);
+        font-size: clamp(1.2rem, 2.6vw, 2rem);
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4em;
+      }
+
+      .email span {
+        min-width: 0;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.3em;
       }
 
       .site-footer {
@@ -266,30 +453,119 @@
         margin: 0;
       }
 
+      /* 柔和上浮：依閱讀順序淡入，每個區塊只播放一次。系統設定減少動態時完全不套用。 */
+      @media (prefers-reduced-motion: no-preference) {
+        .hero h1,
+        .hero p,
+        .hero img,
+        .reveal.is-visible {
+          animation: fade-up 900ms cubic-bezier(0.215, 0.61, 0.355, 1) var(--delay, 0ms) backwards;
+        }
+
+        .hero p {
+          --delay: 140ms;
+        }
+
+        .hero img {
+          --delay: 280ms;
+        }
+
+        .reveal:not(.is-visible) {
+          opacity: 0;
+        }
+
+        .works a {
+          display: block;
+        }
+
+        .card img,
+        .works img,
+        .text-link .icon {
+          transition: transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .works img {
+          transition-property: transform, border-color;
+        }
+
+        @media (hover: hover) {
+          .card:hover img {
+            transform: scale(1.03);
+          }
+
+          .works a:hover img {
+            border-color: var(--lime);
+            transform: translateY(-6px);
+          }
+
+          .text-link:hover .icon {
+            transform: translateX(4px);
+          }
+        }
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+      }
+
+      @media print {
+        .reveal {
+          opacity: 1 !important;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
       @media (max-width: 760px) {
         .header-inner {
           min-height: 64px;
         }
 
-        .entries {
+        .hero {
           grid-template-columns: 1fr;
+          gap: 1.5rem;
         }
 
-        .entry {
-          min-height: 200px;
+        .hero img {
+          order: -1;
         }
 
-        .entry + .entry {
-          border-top: 1px solid var(--line);
-          border-left: 0;
+        .cards,
+        .split {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .latest ul {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+
+        .works {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2.25rem;
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+      @media (max-width: 480px) {
+        .services {
+          grid-template-columns: minmax(0, 1fr);
         }
+      }
 
+      @media (max-width: 430px) {
+        .header-inner,
+        .site-nav {
+          gap: 0.75rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
         }
@@ -318,38 +594,123 @@
           <a href="/" aria-current="page">首頁</a>
           <a href="/experiments/">實驗作品</a>
           <a href="/blog/">Blog</a>
+          <a href="#contact">聯絡</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content">
       <section class="hero" id="entrance" aria-labelledby="page-title">
-        <h1 id="page-title" lang="en">
-          <span>Learning</span>
-          <span>My New Life</span>
-        </h1>
-        <p>一位資深設計研究生，透過 AI 重新成為初學者，探索下一段人生。</p>
+        <div>
+          <h1 id="page-title">Dino Peng</h1>
+          <p>20 年以上設計經歷，書寫 AI、設計與產業的變化，也把研究做成可以操作的網站。</p>
+        </div>
+        <img src="assets/avatar.jpg" width="240" height="240" alt="Dino Peng 的背影照片" />
       </section>
 
-      <section class="entries" aria-label="網站內容">
-        <a class="entry" href="/experiments/">
-          <h2>實驗作品 <span aria-hidden="true">→</span></h2>
-          <p>把公開資料與研究做成可以操作的網站，議題包括城市樹木、AI 產業、運動科技預算與食品安全。</p>
-        </a>
-        <a class="entry" href="/blog/">
-          <h2>Blog <span aria-hidden="true">→</span></h2>
-          <p>我的文章，主題包括 AI 與科技、設計、團隊與工作、社會與商業。</p>
-        </a>
+      <section class="band" aria-labelledby="articles-title">
+        <div class="band-heading">
+          <h2 id="articles-title">文章</h2>
+          <a class="text-link" href="/blog/">所有文章 <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z" /></svg></a>
+        </div>
+        <div class="cards featured">
+          <a class="card" href="/blog/ai-agent-customer-1-b2a-economy/">
+            <img src="assets/articles/ai-agent-customer-1-b2a-economy.webp" width="960" height="600" alt="" />
+            <div>
+              <h3><span>當 AI Agent 成為產品的客戶，</span><span>UI/UX 還在為誰設計？</span></h3>
+              <p>過去 UI/UX 研究人如何使用產品，接下來還需要研究 AI 如何代表人使用產品。</p>
+            </div>
+          </a>
+          <a class="card" href="/blog/ai-design-labor-value/">
+            <img src="assets/articles/ai-design-labor-value.webp" width="960" height="600" alt="" />
+            <div>
+              <h3>AI 對設計勞動的價值再分配</h3>
+              <p>設計工具越來越強大，生產成本持續下降，但企業對專職設計師的依賴也可能跟著降低。</p>
+            </div>
+          </a>
+          <a class="card" href="/blog/design-production-bottleneck/">
+            <img src="assets/articles/design-production-bottleneck.webp" width="960" height="600" alt="" />
+            <div>
+              <h3>當生產不再是設計的瓶頸</h3>
+              <p>我們加速了生產，卻仍依賴大量人工協調，才能讓結果對齊。</p>
+            </div>
+          </a>
+        </div>
+        <div class="latest">
+          <h3>最新文章</h3>
+          <!-- 這三篇是備用內容；網頁開啟後會依 Blog 的 RSS 自動更新。 -->
+          <ul id="latest-articles">
+            <li>
+              <a href="/blog/ai-layers-designer-control/"><strong>當 AI 開始理解圖層，設計師的控制權真的回來了嗎？</strong><time datetime="2026-12-24">2026/12/24</time></a>
+            </li>
+            <li>
+              <a href="/blog/ai-subscription-human-time/"><strong>當 AI 只有訂閱費，人類的時間還值多少錢？</strong><time datetime="2026-12-22">2026/12/22</time></a>
+            </li>
+            <li>
+              <a href="/blog/canva-business-after-ai/"><strong>當設計生產力愈來愈便宜，Canva 還能靠什麼賺錢？</strong><time datetime="2026-12-17">2026/12/17</time></a>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      <section class="designer-profile" id="designer-profile" aria-labelledby="profile-title">
-        <h2 id="profile-title">Dino Peng</h2>
-        <p class="profile-role">資深設計研究生 × AI 學習者</p>
-        <p class="profile-lead">
-          長達20年以上的設計生涯，碰撞 AI 劇烈變動，並且正在持續重組所有產業。以往的經驗與 AI 帶來的衝擊，將我重新成為另一個身份，資深設計研究生，我期望透過 AI，重新學習如何研究、如何創作，也重新想像我的下一段人生。
-        </p>
-        <p>
-          我不是用 AI 尋找捷徑，而是把它當成共同研究者、工具箱，也是迫使自己重新提問的練習對象。每件作品都是一次跨入陌生領域的學習：理解資料、拆解系統、提出問題，最後做出可以被使用的介面。實驗作品記錄的，不只是展示完成品，而是一個有經驗的設計工作者重新成為初學者的過程。
+      <section class="band" aria-labelledby="works-title">
+        <div class="band-heading">
+          <h2 id="works-title">實驗作品</h2>
+          <a class="text-link" href="/experiments/">所有作品 <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z" /></svg></a>
+        </div>
+        <div class="works">
+          <a href="/tptrees/">
+            <img src="assets/projects/tptrees.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+            <h3>臺北市行道樹小幫手</h3>
+            <p>從公開資料查詢城市樹木，也看見資料還缺少什麼。</p>
+          </a>
+          <a href="/aidata/">
+            <img src="assets/projects/aidata.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+            <h3>AI 對產業的數據觀察</h3>
+            <p>用互動圖表觀察 AI 採用、公司估值與人才職能的變化。</p>
+          </a>
+          <a href="/sporttech/">
+            <img src="assets/projects/sporttech.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+            <h3>運動X科技預算小幫手</h3>
+            <p>查詢 2022–2026 臺灣運動科技預算的來源與流向。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="band split" id="designer-profile" aria-labelledby="profile-title">
+        <h2 id="profile-title">關於我</h2>
+        <div>
+          <p class="lead">我曾共同創辦設計公司並經營超過九年，之後在電商、媒體與數位轉型團隊帶領設計工作。</p>
+          <p>現在我稱自己為資深設計研究生，透過 AI 重新學習如何研究、如何創作。我不是用 AI 尋找捷徑，而是把它當成共同研究者，也是迫使自己重新提問的練習對象。我把這段過程叫做 <span lang="en">Learning My New Life</span>。</p>
+          <a class="text-link" href="/blog/about/">完整簡介 <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z" /></svg></a>
+        </div>
+      </section>
+
+      <section class="band" id="contact" aria-labelledby="contact-title">
+        <div class="band-heading">
+          <h2 id="contact-title">合作與聯絡</h2>
+        </div>
+        <dl class="services">
+          <div>
+            <dt><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m300-300 280-80 80-280-280 80-80 280Zm180-120q-25 0-42.5-17.5T420-480q0-25 17.5-42.5T480-540q25 0 42.5 17.5T540-480q0 25-17.5 42.5T480-420Zm0 340q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z" /></svg>顧問</dt>
+            <dd>適合中小型企業，需要資深設計介入引導團隊。</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m352-522 86-87-56-57-44 44-56-56 43-44-45-45-87 87 159 158Zm328 329 87-87-45-45-44 43-56-56 43-44-57-56-86 86 158 159Zm24-567 57 57-57-57ZM290-120H120v-170l175-175L80-680l200-200 216 216 151-152q12-12 27-18t31-6q16 0 31 6t27 18l53 54q12 12 18 27t6 31q0 16-6 30.5T816-647L665-495l215 215L680-80 465-295 290-120Zm-90-80h56l392-391-57-57-391 392v56Zm420-419-29-29 57 57-28-28Z" /></svg>專案</dt>
+            <dd>已有想法與預算規劃，我提供執行與落地。</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m826-585-56-56 30-31-128-128-31 30-57-57 30-31q23-23 57-22.5t57 23.5l129 129q23 23 23 56.5T857-615l-31 30ZM346-104q-23 23-56.5 23T233-104L104-233q-23-23-23-56.5t23-56.5l30-30 57 57-31 30 129 129 30-31 57 57-30 30Zm397-336 57-57-303-303-57 57 303 303ZM463-160l57-58-302-302-58 57 303 303Zm-6-234 110-109-64-64-109 110 63 63Zm63 290q-23 23-57 23t-57-23L104-406q-23-23-23-57t23-57l57-57q23-23 56.5-23t56.5 23l63 63 110-110-63-62q-23-23-23-57t23-57l57-57q23-23 56.5-23t56.5 23l303 303q23 23 23 56.5T857-441l-57 57q-23 23-57 23t-57-23l-62-63-110 110 63 63q23 23 23 56.5T577-161l-57 57Z" /></svg>陪練</dt>
+            <dd>依照工時估價，你提供目標，我提供想法，一起升級。</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-240q-117 0-198.5-81.5T160-520v-240q0-33 23.5-56.5T240-840h500q58 0 99 41t41 99q0 58-41 99t-99 41h-20v40q0 117-81.5 198.5T440-240ZM240-640h400v-120H240v120Zm200 320q83 0 141.5-58.5T640-520v-40H240v40q0 83 58.5 141.5T440-320Zm280-320h20q25 0 42.5-17.5T800-700q0-25-17.5-42.5T740-760h-20v120ZM160-120v-80h640v80H160Zm280-440Z" /></svg>聊聊</dt>
+            <dd>一杯咖啡＋你的問題，隨時敲我，預約時間。<small>＊諮詢費另計</small></dd>
+          </div>
+        </dl>
+        <p class="contact-line">
+          想合作，或對文章有想法，歡迎寫信給我
+          <a class="email" href="mailto:doublemore.art@gmail.com"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" /></svg><span>doublemore.art@gmail.com</span></a>
         </p>
       </section>
     </main>
@@ -360,6 +721,54 @@
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      // 區塊捲到畫面內才浮現；同時進入畫面的項目依序間隔 140ms，最多等 420ms。
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.filter((entry) => entry.isIntersecting).forEach(({ target }, index) => {
+            target.style.setProperty("--delay", `${Math.min(index, 3) * 140}ms`);
+            target.classList.add("is-visible");
+            observer.unobserve(target);
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        const targets = ".band-heading, .card, .latest, .works > a, .split > *, .services > div, .contact-line";
+        for (const target of document.querySelectorAll(targets)) {
+          target.classList.add("reveal");
+          observer.observe(target);
+        }
+      }
+
+      // 用 Blog 的 RSS 更新「最新文章」；讀取失敗時保留頁面上原有的三篇。
+      (async () => {
+        const list = document.getElementById("latest-articles");
+        const featured = [...document.querySelectorAll(".featured a")].map((link) => link.pathname);
+        try {
+          const response = await fetch("/blog/rss.xml");
+          if (!response.ok) return;
+          const feed = new DOMParser().parseFromString(await response.text(), "text/xml");
+          const items = [...feed.querySelectorAll("item")]
+            .map((item) => ({
+              title: item.querySelector("title")?.textContent,
+              url: new URL(item.querySelector("link")?.textContent ?? "", location.origin),
+              date: new Date(item.querySelector("pubDate")?.textContent ?? ""),
+            }))
+            .filter(({ title, url, date }) =>
+              title && url.pathname.startsWith("/blog/") && !Number.isNaN(date.getTime()) && !featured.includes(url.pathname))
+            .slice(0, 3);
+          if (items.length < 3) return;
+          list.replaceChildren(...items.map(({ title, url, date }) => {
+            const day = date.toISOString().slice(0, 10);
+            const link = Object.assign(document.createElement("a"), { href: url.pathname });
+            const time = Object.assign(document.createElement("time"), { dateTime: day, textContent: day.replaceAll("-", "/") });
+            link.append(Object.assign(document.createElement("strong"), { textContent: title }), time);
+            const row = document.createElement("li");
+            row.append(link);
+            return row;
+          }));
+        } catch {
+          // 保留備用內容。
+        }
+      })();
     </script>
   </body>
 </html>
