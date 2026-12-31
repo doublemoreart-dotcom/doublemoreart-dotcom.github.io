@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="顧問、專案、陪練或聊聊：說明你想解決的問題，Dino Peng 會用 Email 回覆。" />
+    <meta name="theme-color" content="#07100f" />
+    <meta property="og:title" content="合作需求｜Dino Peng" />
+    <meta property="og:description" content="顧問、專案、陪練或聊聊：說明你想解決的問題，Dino Peng 會用 Email 回覆。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dinopeng.com/contact/" />
+    <meta property="og:image" content="https://dinopeng.com/assets/og-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dino Peng，AI、設計與產業觀察" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="合作需求｜Dino Peng" />
+    <meta name="twitter:description" content="顧問、專案、陪練或聊聊：說明你想解決的問題，Dino Peng 會用 Email 回覆。" />
+    <meta name="twitter:image" content="https://dinopeng.com/assets/og-home.png" />
+    <link rel="canonical" href="https://dinopeng.com/contact/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>合作需求｜Dino Peng</title>
+
+    <style>
+      /* 色彩、字級與版寬對齊 Blog（blog repo 的 src/styles/global.css），調整時兩邊一起改。 */
+      :root {
+        color-scheme: dark;
+        --bg: #07100f;
+        --surface: #101b19;
+        --ink: #f1f4f0;
+        --paper: #dce2dc;
+        --muted: #9da8a3;
+        --faint: #838e89;
+        --line: #2b3936;
+        --lime: #b8ff3d;
+        --error: #ff9d8a;
+        --gutter: clamp(1.25rem, 5vw, 4.5rem);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-padding-top: 5.5rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.75;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 5px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.75rem 1rem;
+        transform: translateY(-180%);
+        border: 1px solid var(--lime);
+        background: var(--bg);
+        color: var(--lime);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 30;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 0.9rem;
+      }
+
+      .header-inner,
+      main {
+        width: min(100%, 1000px + 2 * var(--gutter));
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .header-inner {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand,
+      .site-nav a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 0;
+        margin-right: -0.75rem;
+      }
+
+      .site-nav a {
+        padding-inline: 0.75rem;
+      }
+
+      .brand {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .site-nav a:hover,
+      .site-nav a[aria-current="page"] {
+        color: var(--lime);
+      }
+
+      .brand {
+        gap: 0.5em;
+        margin: 0;
+      }
+
+      .brand a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+      }
+
+      .brand a:hover {
+        color: var(--lime);
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      main {
+        padding-block: clamp(2.5rem, 6vw, 4.5rem);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+        font-weight: 740;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 1.5rem;
+        margin: 1.25rem 0 clamp(2rem, 4vw, 3rem);
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      .icon {
+        flex: none;
+        width: 1.2em;
+        height: 1.2em;
+        fill: currentColor;
+        vertical-align: -0.25em;
+      }
+
+      .email {
+        color: var(--lime);
+        font-size: 1.25rem;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.4em;
+      }
+
+      .email span {
+        min-width: 0;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.3em;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin: 0;
+      }
+
+      .service {
+        position: relative;
+        display: block;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        cursor: pointer;
+      }
+
+      .service:hover {
+        border-color: var(--muted);
+      }
+
+      .service:has(:checked) {
+        border-color: var(--lime);
+      }
+
+      .service:has(:focus-visible) {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+
+      .service input {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+        border: 1.5px solid var(--muted);
+        border-radius: 50%;
+        outline: none;
+        appearance: none;
+        cursor: pointer;
+      }
+
+      .service input:checked {
+        border-color: var(--lime);
+        background: radial-gradient(var(--lime) 0 45%, transparent 50%);
+      }
+
+      .service .icon {
+        display: block;
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: 0 0 0.75rem -0.2rem;
+        color: var(--ink);
+      }
+
+      .service strong {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 680;
+        line-height: 1.35;
+      }
+
+      .service span {
+        display: block;
+        margin-top: 0.4rem;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .service.unsure {
+        display: flex;
+        flex-wrap: wrap;
+        grid-column: 1 / -1;
+        align-items: baseline;
+        gap: 0.2rem 1rem;
+        padding-right: 3.5rem;
+      }
+
+      .service.unsure span {
+        margin: 0;
+      }
+
+      .services.collapsed .service:not(:has(:checked)) {
+        display: none;
+      }
+
+      .services.collapsed .service {
+        grid-column: 1 / -1;
+      }
+
+      .change {
+        min-height: 44px;
+        margin-top: 0.5rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--lime);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .change:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+      }
+
+      .change:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 2px;
+      }
+
+      .contact-form fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .contact-form legend {
+        margin-bottom: 1rem;
+        padding: 0;
+        font-size: 1.2rem;
+        font-weight: 680;
+      }
+
+      .contact-form[hidden],
+      .contact-form [hidden] {
+        display: none;
+      }
+
+      .fields {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .side {
+        display: grid;
+        align-content: start;
+        gap: 1.5rem;
+      }
+
+      /* 桌機左邊寫需求、右邊填聯絡方式，整份表單不用捲太遠。 */
+      @media (min-width: 800px) {
+        .fields {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .fields > :not(.field, .side) {
+          grid-column: 1 / -1;
+        }
+
+        .fields > .field {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .fields > .field textarea {
+          flex: 1;
+          min-height: 12rem;
+        }
+
+        .side .pair:not([data-for]) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .fields p {
+        margin: 0;
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 1.5rem;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 650;
+      }
+
+      .field small,
+      .field .hint,
+      .submit p {
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+
+      .field .hint {
+        margin: -0.25rem 0 0.5rem;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid var(--faint);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+      }
+
+      .field textarea {
+        resize: vertical;
+      }
+
+      .field [aria-invalid="true"] {
+        border-color: var(--error);
+      }
+
+      .field :focus-visible,
+      .submit button:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 2px;
+      }
+
+      .contact-form .error {
+        margin-top: 0.5rem;
+        color: var(--error);
+      }
+
+      .contact-form .error a,
+      .submit a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+
+      .fee {
+        padding-left: 1rem;
+        border-left: 2px solid var(--lime);
+      }
+
+      .trap {
+        display: none;
+      }
+
+      .submit {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+      }
+
+      .submit button {
+        min-height: 48px;
+        padding: 0.65rem 1.5rem;
+        border: 0;
+        border-radius: 8px;
+        background: var(--lime);
+        color: var(--bg);
+        font: inherit;
+        font-weight: 680;
+        cursor: pointer;
+      }
+
+      .submit button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .sent {
+        padding: 1.5rem;
+        border: 1px solid var(--lime);
+        border-radius: 8px;
+        outline: none;
+      }
+
+      .sent h3,
+      .sent p {
+        margin: 0;
+      }
+
+      .sent p {
+        margin-top: 0.5rem;
+        overflow-wrap: anywhere;
+      }
+
+      .sent .next {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .sent .next a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--lime);
+      }
+
+      .site-footer {
+        display: flex;
+        width: min(100% - 2 * var(--gutter), 1000px);
+        margin-inline: auto;
+        min-height: 72px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .site-footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 1024px) {
+        .services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        .header-inner {
+          min-height: 64px;
+        }
+
+        .services {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+
+        /* 手機改成相連的清單、圖示放左側，選項才不會占掉太長的捲動距離。 */
+        .service:not(.unsure) {
+          padding: 0.85rem 1rem 0.85rem 4rem;
+        }
+
+        .service:not(:first-child) {
+          margin-top: -1px;
+          border-top-left-radius: 0;
+          border-top-right-radius: 0;
+        }
+
+        .service:not(:last-child) {
+          border-bottom-right-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+
+        /* 選取時蓋過相鄰選項的框線。 */
+        .service:has(:checked),
+        .service:has(:focus-visible) {
+          z-index: 1;
+        }
+
+        .service.unsure {
+          padding: 0.85rem 3.25rem 0.85rem 1rem;
+        }
+
+        .service .icon {
+          position: absolute;
+          top: 1rem;
+          left: 1rem;
+          width: 2rem;
+          height: 2rem;
+          margin: 0;
+        }
+
+        .service input {
+          top: 1.1rem;
+          right: 1rem;
+        }
+
+        .service span {
+          margin-top: 0.2rem;
+        }
+
+        .services.collapsed .service {
+          margin: 0;
+          border-radius: 8px;
+        }
+
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .submit button {
+          width: 100%;
+        }
+      }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RLCNPY896C"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RLCNPY896C");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <p class="brand">
+          <a href="/">Dino Peng</a>
+          <span aria-hidden="true">/</span>
+          <a href="/contact/" aria-current="page">合作</a>
+        </p>
+        <nav class="site-nav" aria-label="主要導覽">
+          <a href="/blog/">文章</a>
+          <a href="/experiments/">實驗作品</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <h1>合作需求</h1>
+      <p class="intro">填寫後我會用 Email 回覆，也可以直接寫信給我 <a class="email" href="mailto:doublemore.art@gmail.com"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" /></svg><span>doublemore.art@gmail.com</span></a></p>
+      <!-- 送出後由 Formspree 的「合作需求」表單轉寄到 Email。 -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/xaejkjgv" method="post">
+        <fieldset aria-describedby="type-error">
+          <legend>想怎麼合作？</legend>
+          <div class="services">
+            <label class="service">
+              <input type="radio" name="type" value="顧問" data-key="consulting" required />
+              <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m300-300 280-80 80-280-280 80-80 280Zm180-120q-25 0-42.5-17.5T420-480q0-25 17.5-42.5T480-540q25 0 42.5 17.5T540-480q0 25-17.5 42.5T480-420Zm0 340q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z" /></svg><strong>顧問</strong>
+              <span>適合中小型企業，需要資深設計介入引導團隊。</span>
+            </label>
+            <label class="service">
+              <input type="radio" name="type" value="專案" data-key="project" required />
+              <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m352-522 86-87-56-57-44 44-56-56 43-44-45-45-87 87 159 158Zm328 329 87-87-45-45-44 43-56-56 43-44-57-56-86 86 158 159Zm24-567 57 57-57-57ZM290-120H120v-170l175-175L80-680l200-200 216 216 151-152q12-12 27-18t31-6q16 0 31 6t27 18l53 54q12 12 18 27t6 31q0 16-6 30.5T816-647L665-495l215 215L680-80 465-295 290-120Zm-90-80h56l392-391-57-57-391 392v56Zm420-419-29-29 57 57-28-28Z" /></svg><strong>專案</strong>
+              <span>已有想法與預算規劃，我提供執行與落地。</span>
+            </label>
+            <label class="service">
+              <input type="radio" name="type" value="陪練" data-key="coaching" required />
+              <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m826-585-56-56 30-31-128-128-31 30-57-57 30-31q23-23 57-22.5t57 23.5l129 129q23 23 23 56.5T857-615l-31 30ZM346-104q-23 23-56.5 23T233-104L104-233q-23-23-23-56.5t23-56.5l30-30 57 57-31 30 129 129 30-31 57 57-30 30Zm397-336 57-57-303-303-57 57 303 303ZM463-160l57-58-302-302-58 57 303 303Zm-6-234 110-109-64-64-109 110 63 63Zm63 290q-23 23-57 23t-57-23L104-406q-23-23-23-57t23-57l57-57q23-23 56.5-23t56.5 23l63 63 110-110-63-62q-23-23-23-57t23-57l57-57q23-23 56.5-23t56.5 23l303 303q23 23 23 56.5T857-441l-57 57q-23 23-57 23t-57-23l-62-63-110 110 63 63q23 23 23 56.5T577-161l-57 57Z" /></svg><strong>陪練</strong>
+              <span>依照工時估價，你提供目標，我提供想法，一起升級。</span>
+            </label>
+            <label class="service">
+              <input type="radio" name="type" value="聊聊" data-key="chat" required />
+              <svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-240q-117 0-198.5-81.5T160-520v-240q0-33 23.5-56.5T240-840h500q58 0 99 41t41 99q0 58-41 99t-99 41h-20v40q0 117-81.5 198.5T440-240ZM240-640h400v-120H240v120Zm200 320q83 0 141.5-58.5T640-520v-40H240v40q0 83 58.5 141.5T440-320Zm280-320h20q25 0 42.5-17.5T800-700q0-25-17.5-42.5T740-760h-20v120ZM160-120v-80h640v80H160Zm280-440Z" /></svg><strong>聊聊</strong>
+              <span>一杯咖啡＋你的問題，先預約時間。諮詢依時數收費。</span>
+            </label>
+            <label class="service unsure">
+              <input type="radio" name="type" value="還不確定" data-key="unsure" required />
+              <strong>還不確定</strong>
+              <span>先說說你的狀況，我再建議合適的方式。</span>
+            </label>
+          </div>
+          <button class="change" id="change-type" type="button" hidden>更換合作方式</button>
+          <p class="error" id="type-error" hidden></p>
+        </fieldset>
+        <div class="fields">
+          <p class="fee" data-for="陪練 聊聊">依時數收費，確認時間與費用後才開始。</p>
+          <div class="field">
+            <label for="message">想解決什麼問題？</label>
+            <p class="hint" id="message-hint">目前的狀況、希望達成的結果</p>
+            <textarea id="message" name="message" aria-describedby="message-hint message-error" rows="5" required></textarea>
+            <p class="error" id="message-error" hidden></p>
+          </div>
+          <div class="side">
+            <div class="pair" data-for="專案">
+            <div class="field">
+              <label for="budget">預算 <small>選填</small></label>
+              <select id="budget" name="budget"><option>還沒決定</option><option>10 萬元以下</option><option>10–30 萬元</option><option>30–80 萬元</option><option>80 萬元以上</option></select>
+            </div>
+            <div class="field">
+              <label for="start">希望開始的時間 <small>選填</small></label>
+              <select id="start" name="start"><option>還沒決定</option><option>一個月內</option><option>三個月內</option><option>三個月後</option></select>
+            </div>
+            </div>
+            <div data-for="聊聊">
+            <div class="field">
+              <label for="time">方便的時段 <small>選填</small></label>
+              <p class="hint" id="time-hint">例如：平日晚上、週六下午</p>
+              <input id="time" name="time" aria-describedby="time-hint" type="text" />
+            </div>
+            </div>
+            <div class="pair">
+            <div class="field">
+              <label for="name">稱呼</label>
+              <input id="name" name="name" aria-describedby="name-error" type="text" autocomplete="name" required />
+              <p class="error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" aria-describedby="email-error" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required />
+              <p class="error" id="email-error" hidden></p>
+            </div>
+            </div>
+          </div>
+          <p class="trap" aria-hidden="true"><label>請留空<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="submit">
+            <button type="submit">送出合作需求</button>
+            <p>由 Formspree 代收並轉寄給我，只用來回覆你的詢問。<a href="/blog/privacy/">隱私權</a></p>
+          </div>
+          <p class="error" id="form-error" role="alert" hidden>沒有送出成功，你填的內容都還在。請再試一次，或<a id="mail-fallback" href="mailto:doublemore.art@gmail.com">改用 Email 寄出</a>。</p>
+        </div>
+      </form>
+      <div class="sent" id="contact-sent" tabindex="-1" hidden>
+        <h3>已收到你的合作需求</h3>
+        <p>我會回信到 <strong id="sent-email"></strong>。如果地址有誤，請直接寫信給我。</p>
+        <p class="next"><a href="/experiments/">看實驗作品</a><a href="/blog/">讀文章</a></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year">2026</span> Dino Peng / Taipei</p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // 合作表單：依合作方式顯示欄位、就地檢查，送出失敗時保留內容。
+      (() => {
+        const form = document.getElementById("contact-form");
+        const button = form.querySelector(".submit button");
+        const formError = document.getElementById("form-error");
+        const types = [...form.elements.type];
+        const messages = {
+          type: "請選一種合作方式，還沒想好可以選「還不確定」。",
+          message: "請簡單說明想解決的問題。",
+          name: "請填寫稱呼。",
+          email: "請填寫 Email，我才能回信給你。",
+        };
+        form.noValidate = true;
+
+        const showFields = () => {
+          for (const group of form.querySelectorAll("[data-for]")) {
+            const show = group.dataset.for.split(" ").includes(form.elements.type.value);
+            group.hidden = !show;
+            for (const control of group.querySelectorAll("input, select")) control.disabled = !show;
+          }
+        };
+
+        const check = (name) => {
+          const controls = name === "type" ? types : [form.elements[name]];
+          let text = "";
+          if (name === "type" ? !form.elements.type.value : !controls[0].value.trim()) text = messages[name];
+          else if (controls[0].validity.typeMismatch) text = "Email 格式不正確，請確認是否有打錯，例如 name@example.com。";
+          const error = document.getElementById(`${name}-error`);
+          error.textContent = text;
+          error.hidden = !text;
+          for (const control of controls) {
+            if (text) control.setAttribute("aria-invalid", "true");
+            else control.removeAttribute("aria-invalid");
+          }
+          return !text;
+        };
+
+        form.addEventListener("change", ({ target }) => {
+          if (target.name === "type") {
+            showFields();
+            check("type");
+          }
+        });
+        // 已經出現錯誤的欄位，修正時立即更新；還沒填的不先提醒。
+        form.addEventListener("input", ({ target }) => {
+          if (target.name in messages && target.getAttribute("aria-invalid")) check(target.name);
+        });
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (button.disabled) return;
+          formError.hidden = true;
+          const failed = Object.keys(messages).filter((name) => !check(name));
+          if (failed.length) {
+            (failed[0] === "type" ? types[0] : form.elements[failed[0]]).focus();
+            return;
+          }
+          const data = new FormData(form);
+          // Formspree 用 subject 當信件主旨、email 當回信地址。
+          data.set("subject", `合作需求：${data.get("type")}｜${data.get("name").trim()}`);
+          const label = button.textContent;
+          button.disabled = true;
+          button.textContent = "送出中…";
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              body: data,
+              headers: { Accept: "application/json" },
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!response.ok) throw new Error(String(response.status));
+            const sent = document.getElementById("contact-sent");
+            document.getElementById("sent-email").textContent = data.get("email");
+            form.hidden = true;
+            sent.hidden = false;
+            sent.focus();
+            sent.scrollIntoView({ block: "center" });
+          } catch {
+            const extras = [["預算", "budget"], ["希望開始的時間", "start"], ["方便的時段", "time"]]
+              .filter(([, name]) => data.get(name))
+              .map(([title, name]) => `${title}：${data.get(name)}\n`)
+              .join("");
+            const body = `${data.get("message")}\n\n${extras}${data.get("name")}\n${data.get("email")}`;
+            document.getElementById("mail-fallback").href =
+              `mailto:doublemore.art@gmail.com?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(body)}`;
+            formError.hidden = false;
+          } finally {
+            button.disabled = false;
+            button.textContent = label;
+          }
+        });
+        // 從首頁選好方式進來時，只留選中的項目，需要時再展開。
+        const picked = types.find(({ dataset }) => dataset.key === new URLSearchParams(location.search).get("type"));
+        const change = document.getElementById("change-type");
+        const services = form.querySelector(".services");
+        if (picked) {
+          picked.checked = true;
+          services.classList.add("collapsed");
+          change.hidden = false;
+          change.addEventListener("click", () => {
+            services.classList.remove("collapsed");
+            change.hidden = true;
+            types.find(({ checked }) => checked).focus();
+          });
+        }
+        showFields();
+      })();
+    </script>
+  </body>
+</html>

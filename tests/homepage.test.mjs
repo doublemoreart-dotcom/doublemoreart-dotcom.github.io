@@ -6,7 +6,8 @@ const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const html = read('index.html');
 const experiments = read('experiments/index.html');
-const pages = { homepage: html, experiments };
+const contact = read('contact/index.html');
+const pages = { homepage: html, experiments, contact };
 
 // Each project publishes from its own repository at dinopeng.com/<name>/.
 const projectRepositories = [
@@ -33,17 +34,21 @@ test('homepage links to the experiments page and the blog', () => {
 });
 
 test('homepage keeps fallback articles and refreshes them from the blog feed', () => {
-  assert.equal(html.match(/<a (?:class="card" )?href="\/blog\/[\w-]+\/"/g)?.length, 6);
+  assert.equal(html.match(/<a (?:class="card" )?href="\/blog\/(?!about|privacy)[\w-]+\/"/g)?.length, 6);
   assert.ok(html.includes('fetch("/blog/rss.xml")'));
   assert.ok(html.indexOf('id="latest-articles"') < html.indexOf('class="cards featured"'), 'latest articles come first');
   // 精選與最新的每一篇都有日期和標籤。
-  const entries = [...html.matchAll(/<a (?:class="card" )?href="\/blog\/(?!about)[\w-]+\/">[\s\S]*?<\/a>/g)].map(([entry]) => entry);
+  const entries = [...html.matchAll(/<a (?:class="card" )?href="\/blog\/(?!about|privacy)[\w-]+\/">[\s\S]*?<\/a>/g)].map(([entry]) => entry);
   assert.equal(entries.length, 6);
   for (const entry of entries) assert.match(entry, /<time datetime="\d{4}-\d{2}-\d{2}">[\s\S]*<span>#[^<]+<\/span>/);
 });
 
 test('homepage lists the four ways to work together without placeholders', () => {
-  for (const name of ['顧問', '專案', '陪練', '聊聊']) assert.match(html, new RegExp(`<dt><svg class="icon"[^>]*aria-hidden="true">.*</svg>${name}</dt>`), `${name} is missing`);
+  const types = { consulting: '顧問', project: '專案', coaching: '陪練', chat: '聊聊', unsure: '還不確定' };
+  for (const [key, name] of Object.entries(types)) {
+    assert.match(html, new RegExp(`href="/contact/\\?type=${key}">[\\s\\S]*?<strong>${name}</strong>`), `${name} is missing`);
+    assert.ok(contact.includes(`value="${name}" data-key="${key}"`), `${name} is missing from the form`);
+  }
   assert.doesNotMatch(html, /待確認/);
 });
 
@@ -61,14 +66,14 @@ test('site pages share the current preview image', () => {
   assert.ok(existsSync(new URL('assets/og-home.png', root)));
   for (const icon of ['favicon.ico', 'favicon-96.png', 'favicon.svg', 'apple-touch-icon.png']) {
     assert.ok(existsSync(new URL(icon, root)), icon);
-    for (const name of ['index.html', 'experiments/index.html']) assert.ok(readFileSync(new URL(name, root), 'utf8').includes(`href="/${icon}"`), `${name}: ${icon}`);
+    for (const name of ['index.html', 'experiments/index.html', 'contact/index.html']) assert.ok(readFileSync(new URL(name, root), 'utf8').includes(`href="/${icon}"`), `${name}: ${icon}`);
   }
 });
 
 test('homepage shows the email before the ways to work together', () => {
-  const contact = html.slice(html.indexOf('id="contact"'));
-  assert.ok(contact.indexOf('class="email"') < contact.indexOf('class="services"'));
-  assert.match(html.slice(0, html.indexOf('id="articles-title"')), /<a class="text-link" href="#contact">/);
+  const section = html.slice(html.indexOf('id="contact"'));
+  assert.ok(section.indexOf('class="email"') < section.indexOf('class="services"'));
+  assert.match(html.slice(0, html.indexOf('id="articles-title"')), /<a class="text-link" href="\/contact\/">/);
 });
 
 test('site pages use the expected navigation', () => {
@@ -76,6 +81,7 @@ test('site pages use the expected navigation', () => {
   assert.deepEqual(labels(html), ['文章', '實驗作品', '聯絡']);
   // 實驗作品頁的位置寫在左邊「Dino Peng / 實驗作品」，選單不重複。
   assert.deepEqual(labels(experiments), ['文章', '聯絡']);
+  assert.deepEqual(labels(contact), ['文章', '實驗作品']);
   assert.match(experiments, /<p class="brand">\s*<a href="\/">Dino Peng<\/a>[\s\S]*?<a href="\/experiments\/" aria-current="page">實驗作品<\/a>\s*<\/p>/);
 });
 
@@ -86,7 +92,7 @@ test('homepage structured data is valid JSON', () => {
 
 test('search files list the site pages and the blog', () => {
   const sitemap = read('sitemap.xml');
-  for (const path of ['', 'experiments/', ...listedProjects.map(name => `${name}/`)]) {
+  for (const path of ['', 'experiments/', 'contact/', ...listedProjects.map(name => `${name}/`)]) {
     assert.ok(sitemap.includes(`<loc>https://dinopeng.com/${path}</loc>`), `${path} is missing from the sitemap`);
   }
   const robots = read('robots.txt');
@@ -151,4 +157,16 @@ test('project folders stay out of this repository', () => {
   for (const name of [...projectRepositories, '48DIRECTORY']) {
     assert.equal(existsSync(new URL(name, root)), false, `${name} publishes from its own repository`);
   }
+});
+
+test('contact form labels every field and keeps email as a fallback', () => {
+  const form = contact.slice(contact.indexOf('<form '), contact.indexOf('</form>'));
+  assert.match(contact, /rel="canonical" href="https:\/\/dinopeng\.com\/contact\/"/);
+  for (const id of ['message', 'budget', 'start', 'time', 'name', 'email']) {
+    assert.ok(form.includes(`<label for="${id}">`) && form.includes(`id="${id}" name="${id}"`), id);
+  }
+  for (const id of ['type', 'message', 'name', 'email']) assert.ok(form.includes(`id="${id}-error"`), id);
+  assert.match(form, /action="https:\/\/formspree\.io\/f\/\w+" method="post"/);
+  assert.match(form, /id="mail-fallback" href="mailto:/);
+  assert.ok(form.includes('href="/blog/privacy/"'));
 });
