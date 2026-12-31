@@ -612,6 +612,41 @@
           grid-template-columns: minmax(0, 1fr);
           gap: 2.25rem;
         }
+
+        /* 手機字級縮小一階，和合作需求頁一致。 */
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p,
+        .split p,
+        .contact-line,
+        .text-link {
+          font-size: 0.95rem;
+          line-height: 1.65;
+        }
+
+        .band h2 {
+          font-size: 1.35rem;
+        }
+
+        .card h4,
+        .works h3,
+        .email {
+          font-size: 1.05rem;
+        }
+
+        .service strong {
+          font-size: 1rem;
+        }
+
+        .card p:not(.meta),
+        .works p,
+        .service span,
+        .group-title {
+          font-size: 0.9rem;
+          line-height: 1.6;
+        }
       }
 
       @media (max-width: 480px) {
