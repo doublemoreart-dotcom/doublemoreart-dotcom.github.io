@@ -145,10 +145,25 @@
       .brand {
         font-weight: 700;
         white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0;
+      }
+
+      .brand a {
         display: inline-flex;
-        width: fit-content;
         min-height: 44px;
         align-items: center;
+      }
+
+      .brand a:hover {
+        color: var(--lime);
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-weight: 400;
       }
 
       .site-nav {
@@ -567,12 +582,13 @@
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Dino Peng 首頁">
-        <span>Dino Peng</span>
-      </a>
+      <p class="brand">
+        <a href="/">Dino Peng</a>
+        <span aria-hidden="true">/</span>
+        <a href="/experiments/" aria-current="page">實驗作品</a>
+      </p>
       <nav class="site-nav" aria-label="主要導覽">
         <a href="/blog/">文章</a>
-        <a href="/experiments/" aria-current="page">實驗作品</a>
         <a href="/#contact">聯絡</a>
       </nav>
     </header>
