@@ -959,7 +959,7 @@
             for (const button of buttons) button.setAttribute("aria-pressed", String(button.value === name));
             topicLink.hidden = !name;
             topicLink.href = href;
-            topicLink.textContent = `${name} 全部 ${inTopic(name).length} 篇`;
+            topicLink.textContent = `所有「${name}」文章`;
             draw();
           };
           const addButton = (label, name, href) => {
