@@ -55,9 +55,13 @@ test('homepage content is hidden for the fade-up only by script and with motion 
 
 test('site pages share the current preview image', () => {
   for (const [name, content] of Object.entries(pages)) {
-    assert.equal(content.match(/content="https:\/\/dinopeng\.com\/assets\/og-dino-peng\.png"/g)?.length, 2, name);
+    assert.equal(content.match(/content="https:\/\/dinopeng\.com\/assets\/og-home\.png"/g)?.length, 2, name);
   }
-  assert.ok(existsSync(new URL('assets/og-dino-peng.png', root)));
+  assert.ok(existsSync(new URL('assets/og-home.png', root)));
+  for (const icon of ['favicon.ico', 'favicon-96.png', 'favicon.svg', 'apple-touch-icon.png']) {
+    assert.ok(existsSync(new URL(icon, root)), icon);
+    for (const name of ['index.html', 'experiments/index.html']) assert.ok(readFileSync(new URL(name, root), 'utf8').includes(`href="/${icon}"`), `${name}: ${icon}`);
+  }
 });
 
 test('homepage shows the email before the ways to work together', () => {
