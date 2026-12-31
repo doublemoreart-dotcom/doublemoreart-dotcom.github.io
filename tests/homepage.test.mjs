@@ -168,5 +168,7 @@ test('contact form labels every field and keeps email as a fallback', () => {
   for (const id of ['type', 'message', 'name', 'email']) assert.ok(form.includes(`id="${id}-error"`), id);
   assert.match(form, /action="https:\/\/formspree\.io\/f\/\w+" method="post"/);
   assert.match(form, /id="mail-fallback" href="mailto:/);
+  // 沒選合作方式的提示要在選項上方，手機才看得到。
+  assert.ok(form.indexOf('id="type-error"') < form.indexOf('class="services"'));
   assert.ok(form.includes('href="/blog/privacy/"'));
 });
