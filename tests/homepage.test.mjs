@@ -62,11 +62,12 @@ test('homepage shows the email before the ways to work together', () => {
   assert.match(html.slice(0, html.indexOf('id="articles-title"')), /<a class="text-link" href="#contact">/);
 });
 
-test('site pages share the same navigation', () => {
-  for (const [name, content] of Object.entries(pages)) {
-    const nav = content.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
-    assert.deepEqual([...nav.matchAll(/>([^<>\s]+)<\/a>/g)].map(([, label]) => label), ['文章', '實驗作品', '聯絡'], name);
-  }
+test('site pages use the expected navigation', () => {
+  const labels = (content) => [...content.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0].matchAll(/>([^<>\s]+)<\/a>/g)].map(([, label]) => label);
+  assert.deepEqual(labels(html), ['文章', '實驗作品', '聯絡']);
+  // 實驗作品頁的位置寫在左邊「Dino Peng / 實驗作品」，選單不重複。
+  assert.deepEqual(labels(experiments), ['文章', '聯絡']);
+  assert.match(experiments, /<p class="brand">\s*<a href="\/">Dino Peng<\/a>[\s\S]*?<a href="\/experiments\/" aria-current="page">實驗作品<\/a>\s*<\/p>/);
 });
 
 test('homepage structured data is valid JSON', () => {
