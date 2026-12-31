@@ -95,7 +95,7 @@ test('experiments page keeps its main sections and canonical address', () => {
   assert.match(experiments, /<title>實驗作品｜Dino Peng<\/title>/);
   assert.match(experiments, /rel="canonical" href="https:\/\/dinopeng\.com\/experiments\/"/);
   for (const id of ['entrance', 'gallery', 'about']) assert.match(experiments, new RegExp(`id="${id}"`));
-  assert.ok(experiments.includes('href="/#designer-profile"'));
+  assert.ok(experiments.includes('href="/blog/about/"'));
 });
 
 test('experiments page links to every listed project', () => {

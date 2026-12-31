@@ -31,19 +31,20 @@
     <title>實驗作品｜Dino Peng</title>
 
     <style>
+      /* 色彩、字級與版寬對齊首頁與 Blog，調整時一起改。 */
       :root {
         color-scheme: dark;
         --bg: #07100f;
-        --surface: #0c1514;
-        --surface-2: #101b19;
+        --surface: #101b19;
         --ink: #f1f4f0;
         --paper: #dce2dc;
         --muted: #9da8a3;
-        --quiet: #78857f;
+        --faint: #838e89;
         --line: #2b3936;
         --lime: #b8ff3d;
-        --cyan: #69d8f2;
-        --max-width: 1560px;
+        --gutter: clamp(1.25rem, 5vw, 4.5rem);
+        --pad: 2rem;
+        --max-width: 1000px;
       }
 
       * {
@@ -60,7 +61,8 @@
         background: var(--bg);
         color: var(--ink);
         font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+          "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.75;
         text-rendering: optimizeLegibility;
       }
 
@@ -111,7 +113,7 @@
         height: 2px;
         transform: scaleX(0);
         transform-origin: left center;
-        background: linear-gradient(90deg, var(--lime), var(--cyan));
+        background: var(--lime);
         box-shadow: 0 0 14px rgba(184, 255, 61, 0.35);
         pointer-events: none;
       }
@@ -119,9 +121,7 @@
       .mono,
       .exhibit-number,
       .tags,
-      .work-links,
-      .profile-index,
-      .site-footer {
+      .profile-index {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
           "Liberation Mono", monospace;
       }
@@ -135,39 +135,27 @@
         grid-template-columns: 1fr auto;
         align-items: center;
         gap: 1.5rem;
-        padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
+        padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2);
         border-bottom: 1px solid var(--line);
         background: rgba(7, 16, 15, 0.92);
         backdrop-filter: blur(16px);
-        color: var(--paper);
-        font-size: 0.9375rem;
+        font-size: 0.9rem;
       }
 
       .brand {
-        font-weight: 650;
+        font-weight: 700;
         white-space: nowrap;
         display: inline-flex;
         width: fit-content;
         min-height: 44px;
         align-items: center;
-        gap: 0.7rem;
-        color: var(--ink);
-      }
-
-      .brand::before {
-        width: 0.45rem;
-        height: 0.45rem;
-        border-radius: 50%;
-        background: var(--lime);
-        box-shadow: 0 0 16px rgba(184, 255, 61, 0.35);
-        content: "";
       }
 
       .site-nav {
         display: flex;
         align-items: center;
         justify-self: end;
-        gap: clamp(0rem, 1.2vw, 1rem);
+        gap: 0;
         margin-right: -0.75rem;
       }
 
@@ -188,7 +176,7 @@
       .gallery,
       .designer-profile,
       .site-footer {
-        width: min(100%, var(--max-width));
+        width: min(100% - 2 * var(--gutter), var(--max-width));
         margin-inline: auto;
       }
 
@@ -203,7 +191,7 @@
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
+        padding: clamp(2.5rem, 5vw, 4rem) var(--pad);
       }
 
       .hero-grid,
@@ -216,8 +204,8 @@
 
       .hero-grid {
         background-image:
-          linear-gradient(rgba(105, 216, 242, 0.085) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(105, 216, 242, 0.085) 1px, transparent 1px),
+          linear-gradient(rgba(91, 132, 125, 0.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(91, 132, 125, 0.12) 1px, transparent 1px),
           linear-gradient(90deg, transparent calc(33.333% - 0.5px), rgba(184, 255, 61, 0.13) 33.333%, transparent calc(33.333% + 0.5px)),
           linear-gradient(90deg, transparent calc(66.666% - 0.5px), rgba(184, 255, 61, 0.13) 66.666%, transparent calc(66.666% + 0.5px));
         background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
@@ -229,7 +217,7 @@
       }
 
       .hero-shape {
-        --shape-color: var(--cyan);
+        --shape-color: var(--lime);
         position: absolute;
         top: var(--shape-y);
         left: var(--shape-x);
@@ -283,18 +271,17 @@
 
       .hero-title {
         margin: 0;
-        font-size: clamp(3rem, 7vw, 6.5rem);
-        font-weight: 760;
-        letter-spacing: -0.05em;
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+        font-weight: 740;
+        letter-spacing: -0.03em;
         line-height: 1.1;
       }
 
       .hero-subtitle {
         max-width: 38em;
         margin: 1.25rem 0 0;
-        color: var(--paper);
-        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-        line-height: 1.75;
+        color: var(--muted);
+        font-size: 1.1rem;
         text-wrap: pretty;
       }
 
@@ -312,16 +299,10 @@
       }
 
       .exhibit {
-        --accent: var(--lime);
         position: relative;
         display: flex;
         flex-direction: column;
         background: var(--surface);
-        transition: background 160ms ease;
-      }
-
-      .exhibit:hover {
-        background: var(--surface-2);
       }
 
       .exhibit-art {
@@ -346,20 +327,19 @@
         display: flex;
         flex: 1;
         flex-direction: column;
-        padding: clamp(1.5rem, 2.6vw, 2.5rem);
+        padding: 1.5rem var(--pad);
       }
 
       .exhibit-number {
-        color: var(--accent);
-        font-size: 0.8rem;
+        color: var(--muted);
+        font-size: 0.875rem;
       }
 
       .exhibit-label h2 {
-        margin: 1.1rem 0 0.8rem;
-        font-size: clamp(1.5rem, 2.3vw, 2.25rem);
-        font-weight: 720;
-        letter-spacing: -0.035em;
-        line-height: 1.25;
+        margin: 0.5rem 0 0.6rem;
+        font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+        font-weight: 680;
+        line-height: 1.35;
         text-wrap: balance;
       }
 
@@ -368,7 +348,6 @@
         margin: 0 0 1.4rem;
         color: var(--muted);
         font-size: 1rem;
-        line-height: 1.8;
       }
 
       .exhibit .work-links {
@@ -377,8 +356,7 @@
       }
 
       .exhibit .work-links a {
-        font-size: 0.85rem;
-        letter-spacing: 0.02em;
+        font-size: 1rem;
       }
 
       /* 整張卡片都可以點，鍵盤焦點也框住整張卡片。 */
@@ -399,8 +377,8 @@
       }
 
       .exhibit:hover .work-links a {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--lime);
+        color: var(--lime);
       }
 
       .tags,
@@ -415,11 +393,10 @@
 
       .tags {
         color: var(--muted);
-        font-size: 0.78rem;
+        font-size: 0.875rem;
       }
 
       .tags li::before {
-        color: var(--accent);
         content: "#";
       }
 
@@ -432,25 +409,22 @@
         min-height: 44px;
         align-items: center;
         gap: 0.45rem;
-        border-bottom: 1px solid #53615d;
+        border-bottom: 1px solid var(--faint);
         padding-bottom: 0.25rem;
-        color: #d3dad6;
-        font-size: 0.7rem;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
+        color: var(--paper);
+        font-size: 1rem;
       }
 
       .work-links a:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--lime);
+        color: var(--lime);
       }
 
       .designer-profile {
-        --accent: var(--lime);
         display: grid;
         grid-template-columns: minmax(180px, 0.4fr) minmax(0, 1.6fr);
         gap: clamp(2rem, 6vw, 7rem);
-        padding: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem);
+        padding: clamp(2.5rem, 5vw, 4rem) var(--pad);
         border-right: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         border-left: 1px solid var(--line);
@@ -459,33 +433,26 @@
       .profile-index {
         margin: 0;
         color: var(--lime);
-        font-size: 0.7rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: 500;
       }
 
       .profile-copy .profile-lead {
         max-width: 860px;
         margin: 0;
         color: var(--paper);
-        font-size: clamp(1.25rem, 2.1vw, 1.8rem);
-        letter-spacing: -0.025em;
-        line-height: 1.65;
+        font-size: 1.1rem;
       }
 
       .site-footer {
         display: grid;
-        min-height: 190px;
+        min-height: 72px;
         grid-template-columns: 1fr auto;
         gap: 2rem;
         align-items: center;
-        padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
-        border-right: 1px solid var(--line);
-        border-left: 1px solid var(--line);
-        color: var(--quiet);
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        padding-block: 1.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
       }
 
       .footer-identity {
@@ -496,10 +463,6 @@
 
       .footer-identity strong {
         color: var(--ink);
-        font-family: Inter, ui-sans-serif, sans-serif;
-        font-size: 0.95rem;
-        letter-spacing: 0;
-        text-transform: none;
       }
 
       .copyright {
@@ -518,6 +481,18 @@
 
         .scroll-progress {
           top: 63px;
+        }
+
+        :root {
+          --pad: var(--gutter);
+        }
+
+        /* 手機把寬度留給預覽圖，內文仍和導覽列對齊。 */
+        .hero,
+        .gallery,
+        .designer-profile {
+          width: 100%;
+          border-inline: 0;
         }
 
         .exhibit-list,
@@ -547,16 +522,8 @@
       }
 
       @media (max-width: 430px) {
-        .brand::before {
-          display: none;
-        }
-
         .site-header {
           gap: 0.25rem;
-        }
-
-        .designer-profile {
-          padding-inline: 1.5rem;
         }
       }
 
@@ -630,7 +597,7 @@
         <p class="profile-index">About</p>
         <div class="profile-copy">
           <p class="profile-lead">Dino Peng，資深設計研究生 × AI 學習者。</p>
-          <div class="work-links"><a href="/#designer-profile">閱讀設計師簡介 <span aria-hidden="true">→</span></a></div>
+          <div class="work-links"><a href="/blog/about/">閱讀設計師簡介 <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
     </main>
@@ -654,7 +621,6 @@
             title: "臺北市行道樹小幫手",
             description: "從臺北市行道樹公開資料出發，整理市民能查到什麼，以及城市樹木生命履歷仍缺少哪些資訊。",
             tags: ["公開資料", "城市治理", "資訊設計"],
-            accent: "#b8ff3d",
             previewImage: "../assets/projects/tptrees.webp",
             demoUrl: "https://dinopeng.com/tptrees/",
           },
@@ -662,7 +628,6 @@
             title: "AI 對產業的數據觀察",
             description: "用互動圖表與產業分群，觀察 AI 採用、公司估值、生產力與人才職能的結構性變化。",
             tags: ["產業研究", "資料視覺化", "AI 趨勢"],
-            accent: "#69d8f2",
             previewImage: "../assets/projects/aidata.webp",
             demoUrl: "https://dinopeng.com/aidata/",
           },
@@ -670,7 +635,6 @@
             title: "運動X科技預算小幫手",
             description: "查詢 2022–2026 臺灣運動科技預算，辨識政策來源、執行程度、地方場域與資源流向。",
             tags: ["運動科技", "生態系", "資源分析"],
-            accent: "#f1c950",
             previewImage: "../assets/projects/sporttech.webp",
             demoUrl: "https://dinopeng.com/sporttech/",
           },
@@ -678,7 +642,6 @@
             title: "為什麼小黨可以攪動社群言論？",
             description: "分析小黨如何透過核心支持者、跨平台擴散與演算法機制放大社群聲量，並提供成本試算與辨識清單。",
             tags: ["政治傳播", "社群分析", "互動試算"],
-            accent: "#a78bfa",
             previewImage: "../assets/projects/small-parties.webp",
             demoUrl: "https://dinopeng.com/small-parties/",
           },
@@ -686,7 +649,6 @@
             title: "台灣食安管理流程與權責分工",
             description: "以互動流程整理臺灣食品安全治理的權責分工與處理程序，協助理解事件發生後各角色如何回應。",
             tags: ["食品安全", "治理流程", "互動指南"],
-            accent: "#34d8d2",
             previewImage: "../assets/projects/taiwan-food-safety.webp",
             demoUrl: "https://dinopeng.com/taiwan-food-safety/",
           },
@@ -694,7 +656,6 @@
             title: "中共如何使用維穩費？",
             description: "從中共治理邏輯出發，拆解維穩支出的估算口徑、財政流向、治理鏈與外部觀察。",
             tags: ["治理研究", "財政分析", "資料敘事"],
-            accent: "#d8c8a5",
             previewImage: "../assets/projects/ccp-stability-spending.webp",
             demoUrl: "https://dinopeng.com/ccp-stability-spending/",
           },
@@ -718,7 +679,7 @@
         .map((project, index) => {
           const exhibitNumber = String(index + 1).padStart(2, "0");
           return `
-            <article class="exhibit" id="exhibit-${exhibitNumber}" style="--accent: ${escapeHtml(project.accent)}" aria-labelledby="exhibit-title-${exhibitNumber}">
+            <article class="exhibit" id="exhibit-${exhibitNumber}" aria-labelledby="exhibit-title-${exhibitNumber}">
               <div class="exhibit-art">
                 <img class="exhibit-preview" src="${escapeHtml(project.previewImage)}" width="1280" height="720" alt="" loading="lazy" decoding="async" />
               </div>
@@ -739,7 +700,7 @@
 
       const heroGeometry = document.querySelector(".hero-geometry");
       const geometryTypes = ["circle", "square", "diamond", "line", "cross", "block"];
-      const geometryColors = ["var(--lime)", "var(--cyan)", "#748781"];
+      const geometryColors = ["var(--lime)", "var(--faint)"];
       const geometryCount = window.matchMedia("(max-width: 760px)").matches ? 5 : 9;
       const geometryFragment = document.createDocumentFragment();
 
