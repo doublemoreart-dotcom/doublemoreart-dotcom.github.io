@@ -654,6 +654,22 @@
           font-size: 0.95rem;
         }
       }
+
+      /* 窄螢幕縮小導覽間距，連結才不會折成兩行。 */
+      @media (max-width: 360px) {
+        .header-inner {
+          gap: 0.5rem;
+        }
+
+        .site-nav {
+          margin-right: -0.4rem;
+        }
+
+        .site-nav a {
+          padding-inline: 0.4rem;
+          white-space: nowrap;
+        }
+      }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RLCNPY896C"></script>
     <script>
@@ -673,7 +689,7 @@
         <p class="brand">
           <a href="/">Dino Peng</a>
           <span aria-hidden="true">/</span>
-          <a href="/contact/" aria-current="page">合作</a>
+          <a href="/contact/" aria-current="page">合作需求</a>
         </p>
         <nav class="site-nav" aria-label="主要導覽">
           <a href="/blog/">文章</a>
