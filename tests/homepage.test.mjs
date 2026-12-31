@@ -33,14 +33,15 @@ test('homepage links to the experiments page and the blog', () => {
   for (const path of ['/experiments/', '/blog/']) assert.ok(html.includes(`class="text-link" href="${path}"`), `${path} entry is missing`);
 });
 
-test('homepage keeps fallback articles and refreshes them from the blog feed', () => {
-  assert.equal(html.match(/<a (?:class="card" )?href="\/blog\/(?!about|privacy)[\w-]+\/"/g)?.length, 6);
-  assert.ok(html.includes('fetch("/blog/rss.xml")'));
-  assert.ok(html.indexOf('id="latest-articles"') < html.indexOf('class="cards featured"'), 'latest articles come first');
-  // 精選與最新的每一篇都有日期和標籤。
-  const entries = [...html.matchAll(/<a (?:class="card" )?href="\/blog\/(?!about|privacy)[\w-]+\/">[\s\S]*?<\/a>/g)].map(([entry]) => entry);
-  assert.equal(entries.length, 6);
-  for (const entry of entries) assert.match(entry, /<time datetime="\d{4}-\d{2}-\d{2}">[\s\S]*<span>#[^<]+<\/span>/);
+test('homepage offers article tags and one swappable card, with a fallback without the feed', () => {
+  assert.ok(html.includes('fetch("/blog/rss.xml"'));
+  assert.equal(html.match(/<a class="topic" href="\/blog\/tags\/[\w-]+\/">[^<]+<\/a>/g)?.length, 13);
+  const cards = html.match(/<a class="card" href="\/blog\/[\w-]+\/">[\s\S]*?<\/a>/g);
+  assert.equal(cards?.length, 1);
+  assert.match(cards[0], /<h3>[\s\S]*<time datetime="\d{4}-\d{2}-\d{2}">[\s\S]*<span>#[^<]+<\/span>/);
+  assert.match(html, /id="article-card" aria-live="polite"/);
+  // 沒有 RSS 就不能換卡，按鈕要等讀取成功才出現。
+  assert.match(html, /class="draw-actions" hidden>\s*<button class="swap" id="swap-article" type="button">換一張/);
 });
 
 test('homepage lists the four ways to work together without placeholders', () => {

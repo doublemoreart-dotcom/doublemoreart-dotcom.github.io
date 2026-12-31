@@ -6,7 +6,7 @@
 
 ## 內容
 
-- `index.html`：首頁，包含精選與最新文章、三件作品、簡介與聯絡方式。最新文章依 `/blog/rss.xml` 自動更新，頁面上的三篇是備用內容；標題、日期與標籤都來自 RSS。精選文章不放圖，標題、摘要、日期與標籤要手動修改。舊的作品錨點（`/#exhibit-01` 等）會轉到實驗作品頁。
+- `index.html`：首頁，包含文章標籤與隨機文章卡片、三件作品、簡介與聯絡方式。卡片從 `/blog/rss.xml` 隨機抽出，可以依標籤篩選或換一張；讀不到 RSS 時，顯示頁面上的備用文章，標籤則連到 Blog 的標籤頁。Blog 新增標籤時，要手動加到 `index.html` 的標籤清單。舊的作品錨點（`/#exhibit-01` 等）會轉到實驗作品頁。
 - `robots.txt`、`sitemap.xml`：給搜尋引擎的網址清單，新增作品時要一起更新。Blog 有自己的 sitemap。
 - `experiments/index.html`：實驗作品頁，包含樣式、專案清單與互動程式。
 - `contact/index.html`：合作需求表單。首頁的合作項目用 `?type=` 帶入選項；表單由 Formspree 代收並轉寄，網址在 `<form action>`。
