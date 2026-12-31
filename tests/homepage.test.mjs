@@ -35,6 +35,10 @@ test('homepage links to the experiments page and the blog', () => {
 test('homepage keeps fallback articles and refreshes them from the blog feed', () => {
   assert.equal(html.match(/<a (?:class="card" )?href="\/blog\/[\w-]+\/"/g)?.length, 6);
   assert.ok(html.includes('fetch("/blog/rss.xml")'));
+  // 精選與最新的每一篇都有日期和標籤。
+  const entries = [...html.matchAll(/<a (?:class="card" )?href="\/blog\/(?!about)[\w-]+\/">[\s\S]*?<\/a>/g)].map(([entry]) => entry);
+  assert.equal(entries.length, 6);
+  for (const entry of entries) assert.match(entry, /<time datetime="\d{4}-\d{2}-\d{2}">[\s\S]*<span>#[^<]+<\/span>/);
 });
 
 test('homepage lists the four ways to work together without placeholders', () => {

@@ -243,10 +243,11 @@
         gap: 1.5rem;
       }
 
+      /* 精選不放圖：各篇主圖風格不同，且圖內已有標題，改用文字維持一致。 */
       .card {
         display: flex;
         flex-direction: column;
-        overflow: hidden;
+        padding: 1.25rem;
         border: 1px solid var(--line);
         border-radius: 8px;
         background: var(--surface);
@@ -257,21 +258,16 @@
         border-color: var(--lime);
       }
 
-      .card img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .card div {
-        padding: 1.25rem;
-      }
-
       .card h4 {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 680;
         line-height: 1.35;
+        transition: color 160ms ease;
+      }
+
+      .card:hover h4 {
+        color: var(--lime);
       }
 
       /* 長標題在標點處換行，不拆開詞語。 */
@@ -283,6 +279,19 @@
         margin: 0.6rem 0 0;
         color: var(--muted);
         text-wrap: pretty;
+      }
+
+      .card .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin-top: auto;
+        padding-top: 1.25rem;
+        font-size: 0.875rem;
+      }
+
+      .card time {
+        font-family: var(--mono);
       }
 
       /* 區內小標：標出「精選」與「最新」兩組，不和文章標題搶層級。 */
@@ -303,10 +312,10 @@
         list-style: none;
       }
 
-      /* 和 Blog 列表一樣逐列閱讀：左邊日期、右邊標題。 */
+      /* 和 Blog 列表一樣逐列閱讀：日期、標題、標籤。 */
       .latest a {
         display: grid;
-        grid-template-columns: 7.5rem minmax(0, 1fr);
+        grid-template-columns: 7.5rem minmax(0, 1fr) auto;
         align-items: baseline;
         padding-block: 1.1rem;
         border-top: 1px solid var(--line);
@@ -326,6 +335,15 @@
         order: -1;
         color: var(--muted);
         font-family: var(--mono);
+        font-size: 0.875rem;
+      }
+
+      .latest .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        padding-left: 1.5rem;
+        color: var(--muted);
         font-size: 0.875rem;
       }
 
@@ -486,7 +504,6 @@
           display: block;
         }
 
-        .card img,
         .works img,
         .text-link .icon {
           transition: transform 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
@@ -497,10 +514,6 @@
         }
 
         @media (hover: hover) {
-          .card:hover img {
-            transform: scale(1.03);
-          }
-
           .works a:hover img {
             border-color: var(--lime);
             transform: translateY(-6px);
@@ -541,42 +554,22 @@
           grid-template-columns: minmax(0, 1fr);
         }
 
-        /* 手機只放大第一篇，其餘改成左圖右文，縮短捲動距離。 */
-        .card + .card {
-          display: grid;
-          grid-template-columns: 9rem minmax(0, 1fr);
-          align-items: center;
-        }
-
-        .card + .card img {
-          height: 100%;
-          object-fit: cover;
-        }
-
-        .card + .card div {
-          padding: 1rem;
-        }
-
-        .card + .card h4 {
-          font-size: 1rem;
-          text-wrap: balance;
-        }
-
-        .card + .card p {
-          display: none;
-        }
-
         .cards {
           gap: 1rem;
         }
 
         .latest a {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.35rem;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 0.35rem 1rem;
         }
 
         .latest strong {
+          grid-column: 1 / -1;
           font-size: 1rem;
+        }
+
+        .latest .tags {
+          padding-left: 0;
         }
 
         .latest time {
@@ -664,25 +657,19 @@
         <h3 class="group-title">精選</h3>
         <div class="cards featured">
           <a class="card" href="/blog/ai-agent-customer-1-b2a-economy/">
-            <img src="assets/articles/ai-agent-customer-1-b2a-economy.webp" width="960" height="600" alt="" />
-            <div>
-              <h4><span>當 AI Agent 成為產品的客戶，</span><span>UI/UX 還在為誰設計？</span></h4>
-              <p>過去 UI/UX 研究人如何使用產品，接下來還需要研究 AI 如何代表人使用產品。</p>
-            </div>
+            <h4><span>當 AI Agent 成為產品的客戶，</span><span>UI/UX 還在為誰設計？</span></h4>
+            <p>過去 UI/UX 研究人如何使用產品，接下來還需要研究 AI 如何代表人使用產品。</p>
+            <p class="meta"><time datetime="2026-11-25">2026/11/25</time><span>#AI 應用</span><span>#UX</span></p>
           </a>
           <a class="card" href="/blog/ai-design-labor-value/">
-            <img src="assets/articles/ai-design-labor-value.webp" width="960" height="600" alt="" />
-            <div>
-              <h4>AI 對設計勞動的價值再分配</h4>
-              <p>設計工具越來越強大，生產成本持續下降，但企業對專職設計師的依賴也可能跟著降低。</p>
-            </div>
+            <h4>AI 對設計勞動的價值再分配</h4>
+            <p>設計工具越來越強大，生產成本持續下降，但企業對專職設計師的依賴也可能跟著降低。</p>
+            <p class="meta"><time datetime="2026-10-15">2026/10/15</time><span>#AI 應用</span><span>#設計師職涯</span></p>
           </a>
           <a class="card" href="/blog/design-production-bottleneck/">
-            <img src="assets/articles/design-production-bottleneck.webp" width="960" height="600" alt="" />
-            <div>
-              <h4>當生產不再是設計的瓶頸</h4>
-              <p>我們加速了生產，卻仍依賴大量人工協調，才能讓結果對齊。</p>
-            </div>
+            <h4>當生產不再是設計的瓶頸</h4>
+            <p>我們加速了生產，卻仍依賴大量人工協調，才能讓結果對齊。</p>
+            <p class="meta"><time datetime="2026-10-22">2026/10/22</time><span>#AI 應用</span><span>#設計管理</span></p>
           </a>
         </div>
         <div class="latest">
@@ -690,13 +677,13 @@
           <!-- 這三篇是備用內容；網頁開啟後會依 Blog 的 RSS 自動更新。 -->
           <ul id="latest-articles">
             <li>
-              <a href="/blog/ai-layers-designer-control/"><strong>當 AI 開始理解圖層，設計師的控制權真的回來了嗎？</strong><time datetime="2026-12-24">2026/12/24</time></a>
+              <a href="/blog/ai-layers-designer-control/"><strong>當 AI 開始理解圖層，設計師的控制權真的回來了嗎？</strong><time datetime="2026-12-24">2026/12/24</time><span class="tags"><span>#AI 應用</span><span>#視覺設計</span></span></a>
             </li>
             <li>
-              <a href="/blog/ai-subscription-human-time/"><strong>當 AI 只有訂閱費，人類的時間還值多少錢？</strong><time datetime="2026-12-22">2026/12/22</time></a>
+              <a href="/blog/ai-subscription-human-time/"><strong>當 AI 只有訂閱費，人類的時間還值多少錢？</strong><time datetime="2026-12-22">2026/12/22</time><span class="tags"><span>#AI 應用</span><span>#設計師職涯</span></span></a>
             </li>
             <li>
-              <a href="/blog/canva-business-after-ai/"><strong>當設計生產力愈來愈便宜，Canva 還能靠什麼賺錢？</strong><time datetime="2026-12-17">2026/12/17</time></a>
+              <a href="/blog/canva-business-after-ai/"><strong>當設計生產力愈來愈便宜，Canva 還能靠什麼賺錢？</strong><time datetime="2026-12-17">2026/12/17</time><span class="tags"><span>#AI 應用</span><span>#平台經濟</span></span></a>
             </li>
           </ul>
         </div>
@@ -800,16 +787,20 @@
               title: item.querySelector("title")?.textContent,
               url: new URL(item.querySelector("link")?.textContent ?? "", location.origin),
               date: new Date(item.querySelector("pubDate")?.textContent ?? ""),
+              // RSS 的第一個 category 是分類，其餘才是標籤。
+              tags: [...item.querySelectorAll("category")].slice(1).map((tag) => tag.textContent),
             }))
             .filter(({ title, url, date }) =>
               title && url.pathname.startsWith("/blog/") && !Number.isNaN(date.getTime()) && !featured.includes(url.pathname))
             .slice(0, 3);
           if (items.length < 3) return;
-          list.replaceChildren(...items.map(({ title, url, date }) => {
+          list.replaceChildren(...items.map(({ title, url, date, tags }) => {
             const day = date.toISOString().slice(0, 10);
             const link = Object.assign(document.createElement("a"), { href: url.pathname });
             const time = Object.assign(document.createElement("time"), { dateTime: day, textContent: day.replaceAll("-", "/") });
-            link.append(Object.assign(document.createElement("strong"), { textContent: title }), time);
+            const tagList = Object.assign(document.createElement("span"), { className: "tags" });
+            tagList.append(...tags.map((tag) => Object.assign(document.createElement("span"), { textContent: `#${tag}` })));
+            link.append(Object.assign(document.createElement("strong"), { textContent: title }), time, tagList);
             const row = document.createElement("li");
             row.append(link);
             return row;
