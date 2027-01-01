@@ -148,6 +148,13 @@
         align-items: center;
       }
 
+      .brand img {
+        width: 1.4em;
+        height: 1.4em;
+        flex: none;
+        margin-right: 0.5em;
+      }
+
       .brand a:hover {
         color: var(--lime);
       }
@@ -657,6 +664,10 @@
 
       /* 窄螢幕縮小導覽間距，連結才不會折成兩行。 */
       @media (max-width: 360px) {
+        .site-header {
+          font-size: 0.875rem;
+        }
+
         .header-inner {
           gap: 0.5rem;
         }
@@ -687,7 +698,7 @@
     <header class="site-header">
       <div class="header-inner">
         <p class="brand">
-          <a href="/">Dino Peng</a>
+          <a href="/"><img src="/favicon.svg" width="64" height="64" alt="" />Dino Peng</a>
           <span aria-hidden="true">/</span>
           <a href="/contact/" aria-current="page">合作需求</a>
         </p>
