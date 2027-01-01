@@ -65,6 +65,7 @@ test('site pages share the current preview image', () => {
     assert.equal(content.match(/content="https:\/\/dinopeng\.com\/assets\/og-home\.png"/g)?.length, 2, name);
   }
   assert.ok(existsSync(new URL('assets/og-home.png', root)));
+  for (const [name, page] of Object.entries(pages)) assert.match(page, /<img src="\/favicon\.svg" [^>]*alt="" \/>Dino Peng<\/a>/, name);
   for (const icon of ['favicon.ico', 'favicon-96.png', 'favicon.svg', 'apple-touch-icon.png']) {
     assert.ok(existsSync(new URL(icon, root)), icon);
     for (const name of ['index.html', 'experiments/index.html', 'contact/index.html']) assert.ok(readFileSync(new URL(name, root), 'utf8').includes(`href="/${icon}"`), `${name}: ${icon}`);
@@ -83,7 +84,7 @@ test('site pages use the expected navigation', () => {
   // 實驗作品頁的位置寫在左邊「Dino Peng / 實驗作品」，選單不重複。
   assert.deepEqual(labels(experiments), ['文章', '聯絡']);
   assert.deepEqual(labels(contact), ['文章', '實驗作品']);
-  assert.match(experiments, /<p class="brand">\s*<a href="\/">Dino Peng<\/a>[\s\S]*?<a href="\/experiments\/" aria-current="page">實驗作品<\/a>\s*<\/p>/);
+  assert.match(experiments, /<p class="brand">\s*<a href="\/"><img [^>]*\/>Dino Peng<\/a>[\s\S]*?<a href="\/experiments\/" aria-current="page">實驗作品<\/a>\s*<\/p>/);
 });
 
 test('homepage structured data is valid JSON', () => {
