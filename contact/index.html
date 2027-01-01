@@ -870,6 +870,8 @@
               signal: AbortSignal.timeout(15000),
             });
             if (!response.ok) throw new Error(String(response.status));
+            // 只統計合作方式，不把稱呼、Email 或需求內容送到 Google Analytics。
+            gtag("event", "generate_lead", { service_type: data.get("type") });
             const sent = document.getElementById("contact-sent");
             document.getElementById("sent-email").textContent = data.get("email");
             form.hidden = true;
