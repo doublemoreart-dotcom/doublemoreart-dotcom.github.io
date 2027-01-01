@@ -160,6 +160,12 @@ test('project folders stay out of this repository', () => {
   }
 });
 
+test('contact form reports a lead only after success and without personal data', () => {
+  const events = contact.match(/gtag\("event"[^;]*;/g);
+  assert.deepEqual(events, ['gtag("event", "generate_lead", { service_type: data.get("type") });']);
+  assert.ok(contact.indexOf(events[0]) > contact.indexOf('if (!response.ok) throw'));
+});
+
 test('contact form labels every field and keeps email as a fallback', () => {
   const form = contact.slice(contact.indexOf('<form '), contact.indexOf('</form>'));
   assert.match(contact, /rel="canonical" href="https:\/\/dinopeng\.com\/contact\/"/);
