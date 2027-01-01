@@ -133,11 +133,12 @@
         position: sticky;
         z-index: 30;
         top: 0;
-        display: grid;
+        display: flex;
         min-height: 72px;
-        grid-template-columns: 1fr auto;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 1.5rem;
+        justify-content: space-between;
+        gap: 0 1.5rem;
         padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2);
         border-bottom: 1px solid var(--line);
         background: rgba(7, 16, 15, 0.92);
@@ -178,8 +179,8 @@
 
       .site-nav {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-self: end;
         gap: 0;
         margin-right: -0.75rem;
       }
@@ -189,6 +190,7 @@
         min-height: 44px;
         align-items: center;
         padding: 0.45rem 0.75rem;
+        white-space: nowrap;
         transition: color 150ms ease;
       }
 
@@ -548,7 +550,7 @@
 
       @media (max-width: 430px) {
         .site-header {
-          gap: 0.25rem;
+          column-gap: 0.25rem;
         }
       }
 
@@ -563,6 +565,29 @@
 
         .site-nav a {
           padding-inline: 0.5rem;
+        }
+      }
+
+      /* 放大文字或縮放頁面時：選單換到第二行，Header 不固定，避免擋住內容。 */
+      @media (max-width: 19em) {
+        html {
+          scroll-padding-top: 1rem;
+        }
+
+        .site-header {
+          position: static;
+        }
+
+        .brand {
+          flex-wrap: wrap;
+        }
+
+        .site-nav {
+          margin-left: -0.5rem;
+        }
+
+        .scroll-progress {
+          top: 0;
         }
       }
 
