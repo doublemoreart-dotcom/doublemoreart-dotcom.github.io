@@ -136,8 +136,9 @@
         display: flex;
         min-height: 72px;
         align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0 1rem;
       }
 
       .brand,
@@ -149,12 +150,14 @@
 
       .site-nav {
         display: flex;
+        flex-wrap: wrap;
         gap: 0;
         margin-right: -0.75rem;
       }
 
       .site-nav a {
         padding-inline: 0.75rem;
+        white-space: nowrap;
       }
 
       .brand {
@@ -751,7 +754,7 @@
         }
 
         .header-inner {
-          gap: 0.25rem;
+          column-gap: 0.25rem;
         }
 
         .site-nav {
@@ -760,6 +763,25 @@
 
         .site-nav a {
           padding-inline: 0.5rem;
+        }
+      }
+
+      /* 放大文字或縮放頁面時：選單換到第二行，Header 不固定，避免擋住內容。 */
+      @media (max-width: 19em) {
+        html {
+          scroll-padding-top: 1rem;
+        }
+
+        .site-header {
+          position: static;
+        }
+
+        .brand {
+          flex-wrap: wrap;
+        }
+
+        .site-nav {
+          margin-left: -0.5rem;
         }
       }
 
